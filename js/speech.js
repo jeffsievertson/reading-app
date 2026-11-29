@@ -45,6 +45,10 @@ window.Speech = (function () {
   // to load/decode, or has not started within START_TIMEOUT ms.
   const AC = window.AudioContext || window.webkitAudioContext || null;
   const START_TIMEOUT = 1500;
+  // Letter and pattern sounds have no fallback voice, so a slow load (cold cache, weak signal)
+  // used to drop the sound silently. Give them longer to arrive; the lesson just pauses.
+  const SOUND_START_TIMEOUT = 8000;
+  const startTimeoutFor = (part) => (part && part.clipName && /^(letters|patterns)\//.test(String(part.clipName)) ? SOUND_START_TIMEOUT : START_TIMEOUT);
   let actx = null;
   let useClips = true;               // setting: natural voice (clips) vs phone voices only
   let clipBase = 'audio/';
@@ -390,7 +394,7 @@ window.Speech = (function () {
       try {
         const buf = await Promise.race([
           getBuffer(r.clip.url, r.clip.speed),
-          timeout(START_TIMEOUT).then(() => { throw new Error('timeout'); })
+          timeout(startTimeoutFor(r.part)).then(() => { throw new Error('timeout'); })
         ]);
         if (my !== token) return [];
         if (buf) out.push({ buf, part: r.part, key: r.clip.key, speed: r.clip.speed, url: r.clip.url, clip: r.clip });
@@ -436,7 +440,7 @@ window.Speech = (function () {
       // Start fetching/decoding everything at once; each clip gets START_TIMEOUT to be ready.
       plan.forEach((x) => {
         if (!x.clip) return;
-        x.load = Promise.race([getBuffer(x.clip.url, x.clip.speed), timeout(START_TIMEOUT).then(() => { throw new Error('timeout'); })])
+        x.load = Promise.race([getBuffer(x.clip.url, x.clip.speed), timeout(startTimeoutFor(x.part)).then(() => { throw new Error('timeout'); })])
           .catch((e) => { x.reason = (e && e.message === 'timeout') ? 'clip-timeout' : 'clip-error'; return null; });
       });
     }
