@@ -1,7 +1,7 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = '4d617b2e'; // stamped for v23 delta-3 (app/credits; audio files unchanged from d55fce0f)
-const CACHE = 'read-aloud-v23-' + AUDIO_VERSION;
+const AUDIO_VERSION = '2bd36aaa'; // v24: sound clips wait up to 8 s (speech.js); audio files unchanged from v23; same stamp in audio/clips.json
+const CACHE = 'read-aloud-v24-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './js/content.js', './js/credits.js', './js/speech.js', './js/rewards.js', './js/app.js',

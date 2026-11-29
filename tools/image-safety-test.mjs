@@ -36,7 +36,8 @@ for (const f of FORBIDDEN) {
 
 const cacheOk = /const CACHE = 'read-aloud-v21-1-' \+ AUDIO_VERSION;/.test(sw)
   || /const CACHE = 'read-aloud-v22-' \+ AUDIO_VERSION;/.test(sw)
-  || /const CACHE = 'read-aloud-v23-' \+ AUDIO_VERSION;/.test(sw);
+  || /const CACHE = 'read-aloud-v23-' \+ AUDIO_VERSION;/.test(sw)
+  || /const CACHE = 'read-aloud-v24-' \+ AUDIO_VERSION;/.test(sw);
 check('cache name is a post-removal prefix (v21-1, v22, or v23)', cacheOk, sw.match(/const CACHE = [^;]+/)?.[0]);
 
 function walk(dir, out = []) {
