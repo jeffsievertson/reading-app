@@ -28,7 +28,7 @@ window.CONTENT = (function () {
     { l: 'u', sound: 'uh',   kw: 'up',      emoji: '⬆️' },
     { l: 'r', sound: 'rrr',  kw: 'run',     emoji: '🏃' },
     { l: 'h', sound: 'hhh',  kw: 'hat',     emoji: '🧢' , img: 'hat' },
-    { l: 'b', sound: 'buh',  kw: 'bus',     emoji: '🚌' , img: 'bus' },
+    { l: 'b', sound: 'buh',  kw: 'bus',     emoji: '🚌' },
     { l: 'f', sound: 'fff',  kw: 'fish',    emoji: '🐟' },
     { l: 'l', sound: 'lll',  kw: 'lamp',    emoji: '💡' , img: 'lamp' },
     { l: 'j', sound: 'juh',  kw: 'jet',     emoji: '✈️' , img: 'jet' },
@@ -62,7 +62,7 @@ window.CONTENT = (function () {
     ['wet', '💧'], ['van', '🚐'], ['yes', '✅'], ['zip', '🤐'], ['box', '📦'],
     ['fox', '🦊']
   ].map(([w, emoji]) => {
-    const imgs = {"map": "map", "pan": "pan", "dog": "dog", "cat": "cat", "cup": "cup", "bed": "bed", "bus": "bus", "hat": "hat", "jet": "jet", "box": "box"};
+    const imgs = {"map": "map", "pan": "pan", "dog": "dog", "cat": "cat", "cup": "cup", "bed": "bed", "hat": "hat", "jet": "jet", "box": "box"};
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
 
@@ -368,7 +368,7 @@ window.CONTENT = (function () {
     ['shops', '🏪'], ['dishes', '🍽️'], ['boxes', '📦'], ['wished', '✨'],
     ['grabbed', '✊'], ['handed', '🤲'], ['missed', '🚌'], ['fixing', '🔧']
   ].map(([w, emoji]) => {
-    const imgs = { boxes: 'box', missed: 'bus' };
+    const imgs = { boxes: 'box' };
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
   const startSentences = [

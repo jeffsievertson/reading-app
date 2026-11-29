@@ -74,18 +74,6 @@ window.PHOTO_CREDITS = [
     "modified": "Resized and converted to WebP."
   },
   {
-    "file": "bus.webp",
-    "slug": "bus",
-    "subject": "City bus",
-    "author": "Zalasem1",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg",
-    "publicDomain": false,
-    "cc0": false,
-    "modified": "Resized and converted to WebP."
-  },
-  {
     "file": "cape.webp",
     "slug": "cape",
     "subject": "Cape",

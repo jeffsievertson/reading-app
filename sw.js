@@ -1,6 +1,6 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = '5ab5c7af'; // v25: picture fixes (chip, cape, tube, jet, bus, cup, pan; hope/with/much no picture); audio files unchanged from v23; same stamp in audio/clips.json
+const AUDIO_VERSION = 'd76a7252'; // v25: picture fixes (chip, cape, tube, jet, cup, pan; no bus photo; hope/with/much no picture); audio files unchanged from v23; same stamp in audio/clips.json
 const CACHE = 'read-aloud-v25-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
@@ -15,7 +15,6 @@ const ASSETS = [
   './images/books.webp',
   './images/box.webp',
   './images/burger.webp',
-  './images/bus.webp',
   './images/cape.webp',
   './images/cat.webp',
   './images/chicken.webp',

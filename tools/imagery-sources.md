@@ -14,7 +14,6 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | box | `images/box.webp` | https://commons.wikimedia.org/wiki/File:Cardboard_box.jpg | CC BY-SA 4.0 | MrBeastRapper |
 | books | `images/books.webp` | https://commons.wikimedia.org/wiki/File:Stack_of_books2.jpg | CC BY-SA 4.0 | Auntieruth55 |
 | burger | `images/burger.webp` | https://commons.wikimedia.org/wiki/File:Hamburger.jpg | Public domain | Lucas, cropped from PDphoto.org |
-| bus | `images/bus.webp` | https://commons.wikimedia.org/wiki/File:Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg | CC BY 4.0 | Zalasem1 |
 | cape | `images/cape.webp` | https://commons.wikimedia.org/wiki/File:Cape_MET_C.I.39.130_F2.jpg | CC0 | The Metropolitan Museum of Art (Costume Institute), via Wikimedia Commons |
 | cat | `images/cat.webp` | https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg | CC BY-SA 3.0 | Alvesgaspar |
 | chicken | `images/chicken.webp` | https://commons.wikimedia.org/wiki/File:Roast_chicken.jpg | CC BY-SA 3.0 | Uploaded by H Padleckas (photographer not named) |
@@ -52,10 +51,19 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | stop | `images/stop.webp` | https://commons.wikimedia.org/wiki/File:Blacksburg_apartment_stop_sign_2010.jpg | CC BY-SA 3.0 | Vineet Doshi |
 | tube | `images/tube.webp` | https://commons.wikimedia.org/wiki/File:%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg | CC BY-SA 4.0 | Nord794ub |
 | writing | `images/writing.webp` | https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg | CC BY-SA 4.0 | Petar Milošević |
+| bus | REMOVED | v24 photo was Bus.jpg, a dark night street; v25 replacement (Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg) showed readable text, logos and a driver, so it was dropped too. App uses 🚌. | — | — |
 | sun | REMOVED | was Sky_is_blu.jpg — plain blue sky, no sun. App now uses ☀️. | — | — |
 | tent | REMOVED | Camping_tent.jpg was unsafe (not a tent photo). File deleted, not kept. App now uses ⛺. | — | — |
 | van | REMOVED | was a colour-inverted stone cross, not a van. App now uses 🚐. | — | — |
 | water | REMOVED | was a kids' cartoon (Smurfs) glass, not adult imagery. App now uses 💧. | — | — |
 
 ## v25 (2026-11-28): picture fixes
-New: chip, cape, tube. Replaced in place (weak photos): bus (was Bus.jpg, a dark night street), cup (was a tiny mug in a landscape), jet (was an aircraft wing at sunset), pan (was two skillets). hope, with and much now have no picture (abstract words; an emoji was misleading). Each image inspected at full size on 2026-11-28; no text/logos/people.
+New: chip, cape, tube. Replaced in place (weak photos): cup (was a tiny mug in a landscape), jet (was an aircraft wing at sunset), pan (was two skillets). bus: the old photo was a dark night street and the first replacement showed readable text, logos and a driver at app size, so there is **no bus photo**; the bus cards use 🚌 again (images/bus.webp deleted). hope, with and much have no picture (abstract words; an emoji was misleading).
+
+Each image was inspected at full size on 2026-11-28. Known small details, none readable at app size:
+- chip, cup, jet: no text, logos or people.
+- cape: museum garment on a headless dress form (no person); no text.
+- tube: a faint, blurred, sideways fragment of print on the tube's shoulder (unreadable even at full size) and a rainbow holographic pattern; no brand name or logo is visible.
+- pan: a tiny engraved maker's mark on the handle (about 6 px at app size, not words).
+
+Edits: cape and tube are cropped (credit says "Resized, cropped and converted to WebP"); chip, cup, jet and pan are resized and converted only. `bytes` in imagery-sources.json is the shipped WebP size for every v25 image (checked against the files).
