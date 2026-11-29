@@ -1,3 +1,12 @@
+# Handoff – Read Aloud (Nov 28, 2026, v24)
+
+## Latest (v24, local branch fix-letter-sound-load on top of 36e5ec3, NOT pushed)
+- **Bug (Chyann, Nov 28):** a letter or pattern sound that took more than 1.5 s to load was dropped silently (the lesson said "It makes the sound…" then nothing). Reproduced by delaying `audio/human/**` 2.5 s.
+- **Fix:** `js/speech.js` gives `letters/` and `patterns/` clips 8 s (`SOUND_START_TIMEOUT`); all other clips keep 1.5 s. A fast clip starts with no added delay; a clip that never loads is skipped after about 8 s and the next part plays. The built-in voice never speaks a sound.
+- **Cache** `read-aloud-v24-2bd36aaa` (was v23-4d617b2e). The same stamp is now in `audio/clips.json` `version` (it was d55fce0f), so the two stamps agree. Audio files unchanged. Stamp = first 8 hex of sha256(js/speech.js); recompute if speech.js changes again.
+- **Tests added:** `tools/letter-slow-test.mjs` (fails on v23, passes on v24), `tools/letter-timeout-test.mjs`. `image-safety-test` accepts the v24 cache prefix.
+- **Held:** new letter-pair/pattern recordings, picture fixes, any email to Chyann.
+
 # Handoff – Read Aloud (Nov 22, 2026, v23 delta-3)
 
 ## Latest (v23 delta-3, local main only, on top of a369b03): Sentinel delta-2 items
