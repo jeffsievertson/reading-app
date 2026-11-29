@@ -1,7 +1,7 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = '2bd36aaa'; // v24: sound clips wait up to 8 s (speech.js); audio files unchanged from v23; same stamp in audio/clips.json
-const CACHE = 'read-aloud-v24-' + AUDIO_VERSION;
+const AUDIO_VERSION = '5ab5c7af'; // v25: picture fixes (chip, cape, tube, jet, bus, cup, pan; hope/with/much no picture); audio files unchanged from v23; same stamp in audio/clips.json
+const CACHE = 'read-aloud-v25-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './js/content.js', './js/credits.js', './js/speech.js', './js/rewards.js', './js/app.js',
@@ -16,8 +16,10 @@ const ASSETS = [
   './images/box.webp',
   './images/burger.webp',
   './images/bus.webp',
+  './images/cape.webp',
   './images/cat.webp',
   './images/chicken.webp',
+  './images/chip.webp',
   './images/closed.webp',
   './images/coffee.webp',
   './images/cup.webp',
@@ -45,6 +47,7 @@ const ASSETS = [
   './images/salad.webp',
   './images/soup.webp',
   './images/stop.webp',
+  './images/tube.webp',
   './images/writing.webp'
 ];
 

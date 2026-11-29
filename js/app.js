@@ -577,7 +577,7 @@
     if (!S.hasClip(clip)) return S.say(letterParts(it));
     // recorded sound sandwiched between the keyword: "sun ... (sss) ... sun"
     if (!(await S.say({ text: it.kw, pause: 300 }))) return;
-    await S.clipOrSay(clip, it.sound);
+    if (!(await S.clipOrSay(clip, it.sound))) return; // abandoned (stop / new line): do not queue the keyword
     S.say(it.kw, { queue: true });
   }
 
@@ -674,7 +674,7 @@
         el('button', { class: 'big-letter pattern', type: 'button', 'data-say': 'Hear the sound', onclick: play },
           el('span', null, it.label)),
         el('div', { class: 'keyword' },
-          el('span', { class: 'emoji', 'aria-hidden': 'true' }, it.emoji),
+          it.img ? photo(it.img, 'kw-photo') : (it.emoji ? el('span', { class: 'emoji', 'aria-hidden': 'true' }, it.emoji) : null),
           el('span', null, patternKw(it))),
         pair),
       footer: [btn('🔊', 'Hear the sound', play, 'icon-btn'), nextBtn()]
@@ -708,7 +708,8 @@
     lessonScreen({
       help: prompt,
       body: el('div', { class: 'center' },
-        btn(it.emoji, 'Hear it again', ask, 'prompt-btn'),
+        it.img ? el('button', { class: 'prompt-photo', type: 'button', 'data-say': 'Hear it again', 'aria-label': 'Hear it again', onclick: ask }, photo(it.img, 'lesson-photo'))
+          : btn(it.emoji || '🔊', 'Hear it again', ask, 'prompt-btn'),
         el('div', { class: 'choices' }, choices)),
       footer: btn('🔊', 'Hear it again', ask, 'icon-btn')
     });

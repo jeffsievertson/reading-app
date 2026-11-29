@@ -76,14 +76,26 @@ window.PHOTO_CREDITS = [
   {
     "file": "bus.webp",
     "slug": "bus",
-    "subject": "Bus",
-    "author": "Ici2015",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bus.jpg",
+    "subject": "City bus",
+    "author": "Zalasem1",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg",
     "publicDomain": false,
     "cc0": false,
     "modified": "Resized and converted to WebP."
+  },
+  {
+    "file": "cape.webp",
+    "slug": "cape",
+    "subject": "Cape",
+    "author": "The Metropolitan Museum of Art (Costume Institute), via Wikimedia Commons",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cape_MET_C.I.39.130_F2.jpg",
+    "publicDomain": false,
+    "cc0": true,
+    "modified": "Resized, cropped and converted to WebP."
   },
   {
     "file": "cat.webp",
@@ -106,6 +118,18 @@ window.PHOTO_CREDITS = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roast_chicken.jpg",
     "publicDomain": false,
+    "cc0": false,
+    "modified": "Resized and converted to WebP."
+  },
+  {
+    "file": "chip.webp",
+    "slug": "chip",
+    "subject": "Potato chips",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+    "publicDomain": true,
     "cc0": false,
     "modified": "Resized and converted to WebP."
   },
@@ -136,13 +160,13 @@ window.PHOTO_CREDITS = [
   {
     "file": "cup.webp",
     "slug": "cup",
-    "subject": "Cup",
-    "author": "Saif Selim",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Ceramic_Cup_(28217866307).jpg",
+    "subject": "Cup of coffee",
+    "author": "Julius Schorzman",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG",
     "publicDomain": false,
-    "cc0": true,
+    "cc0": false,
     "modified": "Resized and converted to WebP."
   },
   {
@@ -244,11 +268,11 @@ window.PHOTO_CREDITS = [
   {
     "file": "jet.webp",
     "slug": "jet",
-    "subject": "Airplane",
-    "author": "Melissa Clark",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airplane_sunset.jpg",
+    "subject": "Passenger jet in flight",
+    "author": "JoshuaDavisPhotography",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Underside_of_an_Aircraft.jpg",
     "publicDomain": false,
     "cc0": false,
     "modified": "Resized and converted to WebP."
@@ -340,12 +364,12 @@ window.PHOTO_CREDITS = [
   {
     "file": "pan.webp",
     "slug": "pan",
-    "subject": "Cast-iron pans",
-    "author": "FiveRings at English Wikipedia",
-    "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castiron-skillets.jpg",
-    "publicDomain": true,
+    "subject": "Frying pan",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg",
+    "publicDomain": false,
     "cc0": false,
     "modified": "Resized and converted to WebP."
   },
@@ -432,6 +456,18 @@ window.PHOTO_CREDITS = [
     "publicDomain": false,
     "cc0": false,
     "modified": "Resized and converted to WebP."
+  },
+  {
+    "file": "tube.webp",
+    "slug": "tube",
+    "subject": "Toothpaste tube",
+    "author": "Nord794ub",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg",
+    "publicDomain": false,
+    "cc0": false,
+    "modified": "Resized, cropped and converted to WebP."
   },
   {
     "file": "writing.webp",

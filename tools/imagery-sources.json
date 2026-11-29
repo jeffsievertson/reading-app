@@ -32,6 +32,15 @@
     "file": "images/bible.webp",
     "checked": "2026-10-26"
   },
+  "books": {
+    "page": "https://commons.wikimedia.org/wiki/File:Stack_of_books2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Auntieruth55",
+    "title": "File:Stack of books2.jpg",
+    "file": "images/books.webp",
+    "bytes": 38442,
+    "checked": "2026-11-21"
+  },
   "box": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cardboard_box.jpg/960px-Cardboard_box.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Cardboard_box.jpg",
@@ -55,15 +64,26 @@
     "checked": "2026-10-26"
   },
   "bus": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bus_in_Alexandria.jpg/960px-Bus_in_Alexandria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Bus.jpg",
-    "license": "CC BY-SA 3.0",
-    "author": "Ici2015",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Electric_city_bus%2C_AUTOSAN_SANCITY_10LFE.jpg/960px-Electric_city_bus%2C_AUTOSAN_SANCITY_10LFE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg",
+    "license": "CC BY 4.0",
+    "author": "Zalasem1",
     "mime": "image/jpeg",
-    "bytes": 23246,
-    "title": "File:Bus.jpg",
+    "bytes": 66126,
+    "title": "File:Electric city bus, AUTOSAN SANCITY 10LFE.jpg",
     "file": "images/bus.webp",
-    "checked": "2026-10-26"
+    "checked": "2026-11-28"
+  },
+  "cape": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Cape_MET_C.I.39.130_F2.jpg/960px-Cape_MET_C.I.39.130_F2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cape_MET_C.I.39.130_F2.jpg",
+    "license": "CC0",
+    "author": "The Metropolitan Museum of Art (Costume Institute), via Wikimedia Commons",
+    "mime": "image/jpeg",
+    "bytes": 75990,
+    "title": "File:Cape MET C.I.39.130 F2.jpg",
+    "file": "images/cape.webp",
+    "checked": "2026-11-28"
   },
   "cat": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/960px-Cat_November_2010-1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -87,6 +107,17 @@
     "file": "images/chicken.webp",
     "checked": "2026-10-26"
   },
+  "chip": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/960px-Potato-Chips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+    "license": "Public domain",
+    "author": "Evan-Amos",
+    "mime": "image/jpeg",
+    "bytes": 44658,
+    "title": "File:Potato-Chips.jpg",
+    "file": "images/chip.webp",
+    "checked": "2026-11-28"
+  },
   "closed": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Closed_sign.jpg/960px-Closed_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Closed_sign.jpg",
@@ -109,14 +140,15 @@
     "checked": "2026-10-26"
   },
   "cup": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/White_Ceramic_Cup_%2828217866307%29.jpg/960px-White_Ceramic_Cup_%2828217866307%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:White_Ceramic_Cup_(28217866307).jpg",
-    "license": "CC0",
-    "author": "Saif Selim",
-    "title": "File:White Ceramic Cup (28217866307).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/960px-A_small_cup_of_coffee.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG",
+    "license": "CC BY-SA 2.0",
+    "author": "Julius Schorzman",
+    "mime": "image/jpeg",
+    "bytes": 18120,
+    "title": "File:A small cup of coffee.JPG",
     "file": "images/cup.webp",
-    "bytes": 37698,
-    "checked": "2026-10-26"
+    "checked": "2026-11-28"
   },
   "danger": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Danger_sign.jpg/960px-Danger_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -200,16 +232,25 @@
     "file": "images/hat.webp",
     "checked": "2026-10-26"
   },
+  "house": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_1902_Lathrop_House_in_Montrose,_Colorado,_built_for_local_hardware_store_owner_John_V._Lathrop._Before_returning_to_single-family_ownership,_the_dwelling_served_as_a_boarding_house_in_the_1930s_LCCN2015632511.tif",
+    "license": "Public domain",
+    "author": "Carol M. Highsmith (Library of Congress, LCCN 2015632511)",
+    "title": "File:The 1902 Lathrop House in Montrose, Colorado… LCCN2015632511.tif",
+    "file": "images/house.webp",
+    "bytes": 69988,
+    "checked": "2026-11-21"
+  },
   "jet": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Airplane_sunset.jpg/960px-Airplane_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Airplane_sunset.jpg",
-    "license": "CC BY 2.0",
-    "author": "Melissa Clark",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Underside_of_an_Aircraft.jpg/960px-Underside_of_an_Aircraft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Underside_of_an_Aircraft.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "JoshuaDavisPhotography",
     "mime": "image/jpeg",
-    "bytes": 4488,
-    "title": "File:Airplane_sunset.jpg",
+    "bytes": 8422,
+    "title": "File:Underside of an Aircraft.jpg",
     "file": "images/jet.webp",
-    "checked": "2026-10-26"
+    "checked": "2026-11-28"
   },
   "key": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Key.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -254,7 +295,7 @@
   },
   "level-3": {
     "removed": true,
-    "reason": "Photo was a Wikipedia \u201cignore all rules\u201d notebook slogan. Replaced by writing.webp (fountain pen on handwriting).",
+    "reason": "Photo was a Wikipedia “ignore all rules” notebook slogan. Replaced by writing.webp (fountain pen on handwriting).",
     "removedOn": "2026-11-21",
     "wasPage": "https://commons.wikimedia.org/wiki/File:Ignoreallrules-notebook.jpg",
     "wasTitle": "File:Ignoreallrules-notebook.jpg",
@@ -305,14 +346,15 @@
     "checked": "2026-10-26"
   },
   "pan": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Castiron-skillets.jpg/960px-Castiron-skillets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Castiron-skillets.jpg",
-    "license": "Public domain",
-    "author": "FiveRings at English Wikipedia",
-    "title": "File:Castiron-skillets.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Frying_Pan_2_2019-03-21.jpg/960px-Frying_Pan_2_2019-03-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "FASTILY",
+    "mime": "image/jpeg",
+    "bytes": 51648,
+    "title": "File:Frying Pan 2 2019-03-21.jpg",
     "file": "images/pan.webp",
-    "bytes": 14594,
-    "checked": "2026-10-26"
+    "checked": "2026-11-28"
   },
   "pizza": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pizza.jpg/960px-Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -408,6 +450,17 @@
     "reason": "Unsafe photo (not a tent). File deleted and not kept. The app now uses the tent emoji.",
     "removedOn": "2026-11-21"
   },
+  "tube": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg/960px-%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Nord794ub",
+    "mime": "image/jpeg",
+    "bytes": 17012,
+    "title": "File:舒客 Shuke cherry blossom enzyme toothpaste in a tube.jpg",
+    "file": "images/tube.webp",
+    "checked": "2026-11-28"
+  },
   "van": {
     "removed": true,
     "reason": "Photo was a colour-inverted stone cross, not a van. The app now uses the van emoji.",
@@ -418,28 +471,10 @@
     "reason": "Photo was a kids' cartoon (Smurfs) glass, not adult imagery. The app now uses the water-drop emoji.",
     "removedOn": "2026-11-21"
   },
-  "books": {
-    "page": "https://commons.wikimedia.org/wiki/File:Stack_of_books2.jpg",
-    "license": "CC BY-SA 4.0",
-    "author": "Auntieruth55",
-    "title": "File:Stack of books2.jpg",
-    "file": "images/books.webp",
-    "bytes": 38442,
-    "checked": "2026-11-21"
-  },
-  "house": {
-    "page": "https://commons.wikimedia.org/wiki/File:The_1902_Lathrop_House_in_Montrose,_Colorado,_built_for_local_hardware_store_owner_John_V._Lathrop._Before_returning_to_single-family_ownership,_the_dwelling_served_as_a_boarding_house_in_the_1930s_LCCN2015632511.tif",
-    "license": "Public domain",
-    "author": "Carol M. Highsmith (Library of Congress, LCCN 2015632511)",
-    "title": "File:The 1902 Lathrop House in Montrose, Colorado\u2026 LCCN2015632511.tif",
-    "file": "images/house.webp",
-    "bytes": 69988,
-    "checked": "2026-11-21"
-  },
   "writing": {
     "page": "https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg",
     "license": "CC BY-SA 4.0",
-    "author": "Petar Milo\u0161evi\u0107",
+    "author": "Petar Milošević",
     "title": "File:Fountain pen writing (literacy).jpg",
     "file": "images/writing.webp",
     "bytes": 22798,

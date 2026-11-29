@@ -14,12 +14,14 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | box | `images/box.webp` | https://commons.wikimedia.org/wiki/File:Cardboard_box.jpg | CC BY-SA 4.0 | MrBeastRapper |
 | books | `images/books.webp` | https://commons.wikimedia.org/wiki/File:Stack_of_books2.jpg | CC BY-SA 4.0 | Auntieruth55 |
 | burger | `images/burger.webp` | https://commons.wikimedia.org/wiki/File:Hamburger.jpg | Public domain | Lucas, cropped from PDphoto.org |
-| bus | `images/bus.webp` | https://commons.wikimedia.org/wiki/File:Bus.jpg | CC BY-SA 3.0 | Ici2015 |
+| bus | `images/bus.webp` | https://commons.wikimedia.org/wiki/File:Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg | CC BY 4.0 | Zalasem1 |
+| cape | `images/cape.webp` | https://commons.wikimedia.org/wiki/File:Cape_MET_C.I.39.130_F2.jpg | CC0 | The Metropolitan Museum of Art (Costume Institute), via Wikimedia Commons |
 | cat | `images/cat.webp` | https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg | CC BY-SA 3.0 | Alvesgaspar |
 | chicken | `images/chicken.webp` | https://commons.wikimedia.org/wiki/File:Roast_chicken.jpg | CC BY-SA 3.0 | Uploaded by H Padleckas (photographer not named) |
+| chip | `images/chip.webp` | https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg | Public domain | Evan-Amos |
 | closed | `images/closed.webp` | https://commons.wikimedia.org/wiki/File:Closed_sign.jpg | CC BY-SA 4.0 | Paul Sherlock |
 | coffee | `images/coffee.webp` | https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg | CC0 | Jubair1985 |
-| cup | `images/cup.webp` | https://commons.wikimedia.org/wiki/File:White_Ceramic_Cup_(28217866307).jpg | CC0 | Saif Selim |
+| cup | `images/cup.webp` | https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG | CC BY-SA 2.0 | Julius Schorzman |
 | danger | `images/danger.webp` | https://commons.wikimedia.org/wiki/File:Danger_sign.jpg | Public domain | Unknown author |
 | dog | `images/dog.webp` | https://commons.wikimedia.org/wiki/File:YellowLabradorLooking_new.jpg | CC BY-SA 3.0 | Elf (English Wikipedia); derivative by Djmirko |
 | eggs | `images/eggs.webp` | https://commons.wikimedia.org/wiki/File:Fried_egg,_sunny_side_up.jpg | Public domain | David Benbennick |
@@ -29,7 +31,7 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | fries | `images/fries.webp` | https://commons.wikimedia.org/wiki/File:French_fries.jpg | CC BY-SA 3.0 | Sidg13 |
 | hat | `images/hat.webp` | https://commons.wikimedia.org/wiki/File:Baseball_cap.jpg | Public domain | TexasRebel |
 | house | `images/house.webp` | https://commons.wikimedia.org/wiki/File:The_1902_Lathrop_House_in_Montrose,_Colorado,_built_for_local_hardware_store_owner_John_V._Lathrop._Before_returning_to_single-family_ownership,_the_dwelling_served_as_a_boarding_house_in_the_1930s_LCCN2015632511.tif | Public domain | Carol M. Highsmith (Library of Congress, LCCN 2015632511) |
-| jet | `images/jet.webp` | https://commons.wikimedia.org/wiki/File:Airplane_sunset.jpg | CC BY 2.0 | Melissa Clark |
+| jet | `images/jet.webp` | https://commons.wikimedia.org/wiki/File:Underside_of_an_Aircraft.jpg | CC BY-SA 2.0 | JoshuaDavisPhotography |
 | key | `images/key.webp` | https://commons.wikimedia.org/wiki/File:Key.jpg | Public domain | Tnicol01 |
 | lamp | `images/lamp.webp` | https://commons.wikimedia.org/wiki/File:Desk_lamp.jpg | CC BY-SA 3.0 | hunterdt |
 | level-1 | `images/level-1.webp` | https://commons.wikimedia.org/wiki/File:Metal_movable_type.jpg | CC BY 2.5 | Willi Heidelbach |
@@ -39,7 +41,7 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | map | `images/map.webp` | https://unsplash.com/photos/blue-green-and-yellow-world-map-l68Z6eF2peA | Unsplash License | Andrew Stutesman (@drwmrk) |
 | menu | `images/menu.webp` | https://commons.wikimedia.org/wiki/File:Restaurant_menu.jpg | CC BY-SA 4.0 | HarryGeorgiouOrthodoxChristian |
 | open | `images/open.webp` | https://commons.wikimedia.org/wiki/File:The_Store_Next_Door_-_January_2025_-_Sarah_Stierch_04.jpg | CC BY 4.0 | Missvain |
-| pan | `images/pan.webp` | https://commons.wikimedia.org/wiki/File:Castiron-skillets.jpg | Public domain | FiveRings at English Wikipedia |
+| pan | `images/pan.webp` | https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg | CC BY-SA 4.0 | FASTILY |
 | pizza | `images/pizza.webp` | https://commons.wikimedia.org/wiki/File:Pizza.jpg | CC BY-SA 2.0 de | Jakob Dettner (de:User:Jdettner) |
 | pull | `images/pull.webp` | https://commons.wikimedia.org/wiki/File:Door_handle.jpg | CC BY 2.0 | marya from San Luis Obispo, USA |
 | push | `images/push.webp` | https://commons.wikimedia.org/wiki/File:Set_of_Crash_Bar_Doors.jpg | CC BY-SA 4.0 | Scott Brody |
@@ -48,8 +50,12 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | signs | REMOVED | was a byte-identical copy of level-4 (File:Street_signs.jpg). Signs category now reuses the already-reviewed exit photo. Real Life keeps level-4. | — | — |
 | soup | `images/soup.webp` | https://commons.wikimedia.org/wiki/File:Vegetable_soup.jpg | CC BY-SA 3.0 | ProjectManhattan |
 | stop | `images/stop.webp` | https://commons.wikimedia.org/wiki/File:Blacksburg_apartment_stop_sign_2010.jpg | CC BY-SA 3.0 | Vineet Doshi |
+| tube | `images/tube.webp` | https://commons.wikimedia.org/wiki/File:%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg | CC BY-SA 4.0 | Nord794ub |
 | writing | `images/writing.webp` | https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg | CC BY-SA 4.0 | Petar Milošević |
 | sun | REMOVED | was Sky_is_blu.jpg — plain blue sky, no sun. App now uses ☀️. | — | — |
 | tent | REMOVED | Camping_tent.jpg was unsafe (not a tent photo). File deleted, not kept. App now uses ⛺. | — | — |
 | van | REMOVED | was a colour-inverted stone cross, not a van. App now uses 🚐. | — | — |
 | water | REMOVED | was a kids' cartoon (Smurfs) glass, not adult imagery. App now uses 💧. | — | — |
+
+## v25 (2026-11-28): picture fixes
+New: chip, cape, tube. Replaced in place (weak photos): bus (was Bus.jpg, a dark night street), cup (was a tiny mug in a landscape), jet (was an aircraft wing at sunset), pan (was two skillets). hope, with and much now have no picture (abstract words; an emoji was misleading). Each image inspected at full size on 2026-11-28; no text/logos/people.

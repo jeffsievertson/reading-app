@@ -1,3 +1,13 @@
+# Handoff – Read Aloud (Nov 28, 2026, v25)
+
+## Latest (v25, local branch v25-pictures on top of c0439d6 = v24 live, NOT pushed)
+- **Pictures fixed:** chip (was a log emoji) now a potato-chip photo; cape (was a coat emoji) a Met Museum cape; tube (was a test-tube emoji) a toothpaste tube. Weak photos replaced for jet, bus, cup, pan. Sources, authors and licences are in `tools/imagery-sources.json`, `tools/imagery-sources.md` and `js/credits.js` (the Photo credits screen).
+- **No picture on purpose:** hope, with, much (and the o-e pattern card). They are abstract words and no emoji or photo showed them honestly. The app already supports a card with no picture.
+- **Code:** `stepLearnPattern` and `stepFindPattern` handle an item with no emoji and no image. `playLetter` returns early if its sound was abandoned (Sentinel fix #2). CSS: `.photo[src$="/cape.webp"]` object-position so the square crop shows the shoulders.
+- **Cache** `read-aloud-v25-5ab5c7af`. Stamp rule this time: first 8 hex of `cat js/app.js js/content.js js/credits.js images/{bus,cape,chip,cup,jet,pan,tube}.webp | sha256sum` (speech.js did not change). Same stamp in `audio/clips.json` `version`. Audio unchanged. Recompute if any of those files change.
+- **Tests:** new `tools/v25-pictures-test.mjs`; `image-safety-test` accepts the v25 prefix (fix #5).
+- **Held:** new letter-pair/pattern recordings (waiting for Whitney), any email to Chyann. Other emoji that still do not match their word are listed in `/workspace/reading-app-plans/letter-sounds-DIAGNOSIS.md` (v25 section).
+
 # Handoff – Read Aloud (Nov 28, 2026, v24)
 
 ## Latest (v24, local branch fix-letter-sound-load on top of 36e5ec3, NOT pushed)

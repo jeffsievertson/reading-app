@@ -221,7 +221,7 @@ for (const W of [390, 320]) {
   {
     const { ctx, p, errors } = await open(W, '#/credits');
     await p.waitForSelector('.credits .credit'); await p.waitForTimeout(400);
-    check(`${W} credits: lists every shipped photo`, (await p.locator('.credits .credit').count()) === 37);
+    check(`${W} credits: lists every shipped photo`, (await p.locator('.credits .credit').count()) === 40);
     okLayout(`${W} credits`, await layout(p)); await shot(p, 'credits', W);
     const longAuthor = p.locator('.credit', { hasText: 'HarryGeorgiouOrthodoxChristian' });
     if (await longAuthor.count()) {

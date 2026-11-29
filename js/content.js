@@ -288,7 +288,7 @@ window.CONTENT = (function () {
   ];
   const digraphPatterns = [
     { id: 'P-sh',        label: 'sh', letters: 'sh', sound: 'shh',  clipName: 'patterns/sh',        kw: 'shop', pos: 'start', emoji: '🏪', intro: 'These letters are S H.', opts: 'sh,s,ch' },
-    { id: 'P-ch',        label: 'ch', letters: 'ch', sound: 'chuh', clipName: 'patterns/ch',        kw: 'chip', pos: 'start', emoji: '🪵', intro: 'These letters are C H.', opts: 'ch,sh,t' },
+    { id: 'P-ch',        label: 'ch', letters: 'ch', sound: 'chuh', clipName: 'patterns/ch',        kw: 'chip', pos: 'start', emoji: '🪵', img: 'chip', intro: 'These letters are C H.', opts: 'ch,sh,t' },
     { id: 'P-th',        label: 'th', listLabel: 'th 🚶', letters: 'th', sound: 'thh',  clipName: 'patterns/th',        kw: 'path', pos: 'end',   emoji: '🚶', intro: 'These letters are T H.', opts: 'th,t,sh' },
     { id: 'P-th-voiced', label: 'th', listLabel: 'th 👉', letters: 'th', sound: 'dhh',  clipName: 'patterns/th-voiced', kw: 'that', pos: 'start', emoji: '👉', intro: 'These letters are T H. They also make this sound.', opts: 'th,t,sh' },
     { id: 'P-wh',        label: 'wh', letters: 'wh', sound: 'wuh',  clipName: 'patterns/wh',        kw: 'when', pos: 'start', emoji: '⏰', intro: 'These letters are W H.', opts: 'wh,w,th' },
@@ -299,7 +299,12 @@ window.CONTENT = (function () {
     ['dish', '🍽️'], ['rush', '🏃'], ['chip', '🪵'], ['chop', '🪓'],
     ['much', '📏'], ['check', '✅'], ['path', '🚶'], ['with', '🤝'],
     ['that', '👉'], ['when', '⏰'], ['ring', '📞'], ['long', '📏']
-  ].map(([w, emoji]) => ({ w, emoji }));
+  ].map(([w, emoji]) => {
+    // v25: a real photo for chip; much and with are abstract, so no picture (an emoji misled)
+    const imgs = { chip: 'chip' };
+    if (w === 'much' || w === 'with') return { w, emoji: '' };
+    return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
+  });
   const digraphSentences = [
     'The shop is shut.',
     'I wish I had cash.',
@@ -425,7 +430,7 @@ window.CONTENT = (function () {
     { w: 'does' }, { w: 'done' }, { w: 'give' }, { w: 'live', say: 'liv' }, { w: 'love' }
   ];
   const silentPatterns = [
-    { id: 'P-a-e', label: 'a-e', letters: 'a-e', vowel: 'a', sound: 'long a', clipName: 'patterns/a-e', kw: 'cape', pair: 'cap', pos: 'vce', emoji: '🧥',
+    { id: 'P-a-e', label: 'a-e', letters: 'a-e', vowel: 'a', sound: 'long a', clipName: 'patterns/a-e', kw: 'cape', pair: 'cap', pos: 'vce', emoji: '🧥', img: 'cape',
       intro: 'These letters are A and E, with a letter in the middle.',
       introTts: 'These letters are eigh and E, with a letter in the middle.',
       introParts: [
@@ -455,7 +460,7 @@ window.CONTENT = (function () {
       ],
       frame: 'In pine, they say',
       opts: 'i-e,i,a-e' },
-    { id: 'P-o-e', label: 'o-e', letters: 'o-e', vowel: 'o', sound: 'long o', clipName: 'patterns/o-e', kw: 'hope', pair: 'hop', pos: 'vce', emoji: '🤞',
+    { id: 'P-o-e', label: 'o-e', letters: 'o-e', vowel: 'o', sound: 'long o', clipName: 'patterns/o-e', kw: 'hope', pair: 'hop', pos: 'vce', emoji: '',
       intro: 'These letters are O and E, with a letter in the middle.',
       introParts: [
         { text: 'These letters are O and E, with a letter in the middle.', pause: 200 },
@@ -469,7 +474,7 @@ window.CONTENT = (function () {
       ],
       frame: 'In hope, they say',
       opts: 'o-e,o,a-e' },
-    { id: 'P-u-e', label: 'u-e', letters: 'u-e', vowel: 'u', sound: 'long u', clipName: 'patterns/u-e', kw: 'tube', pair: 'tub', pos: 'vce', emoji: '🧪',
+    { id: 'P-u-e', label: 'u-e', letters: 'u-e', vowel: 'u', sound: 'long u', clipName: 'patterns/u-e', kw: 'tube', pair: 'tub', pos: 'vce', emoji: '🧪', img: 'tube',
       intro: 'These letters are U and E, with a letter in the middle.',
       introParts: [
         { text: 'These letters are U and E, with a letter in the middle.', pause: 200 },
@@ -499,7 +504,7 @@ window.CONTENT = (function () {
     ['time', '⏱️'], ['like', '👍'], ['ride', '🚴'], ['life', '🌱'],
     ['home', '🏡'], ['hope', '🤞'], ['note', '📝'], ['rule', '📏'],
     ['these', '👉']
-  ].map(([w, emoji]) => ({ w, emoji }));
+  ].map(([w, emoji]) => (w === 'hope' ? { w, emoji: '' } : { w, emoji })); // v25: hope is abstract, no picture
   const silentSentences = [
     'My name is Sam.',
     'He got home late.',
