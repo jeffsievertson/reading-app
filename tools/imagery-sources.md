@@ -41,6 +41,7 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | menu | `images/menu.webp` | https://commons.wikimedia.org/wiki/File:Restaurant_menu.jpg | CC BY-SA 4.0 | HarryGeorgiouOrthodoxChristian |
 | open | `images/open.webp` | https://commons.wikimedia.org/wiki/File:The_Store_Next_Door_-_January_2025_-_Sarah_Stierch_04.jpg | CC BY 4.0 | Missvain |
 | pan | `images/pan.webp` | https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg | CC BY-SA 4.0 | FASTILY |
+| path | `images/path.webp` | https://commons.wikimedia.org/wiki/File:Footpath_curving_through_tall_dry_grass_under_cloudy_sky,_Potawatomi_State_Park,_Wisconsin.jpg | CC0 | Z3lvs |
 | pizza | `images/pizza.webp` | https://commons.wikimedia.org/wiki/File:Pizza.jpg | CC BY-SA 2.0 de | Jakob Dettner (de:User:Jdettner) |
 | pull | `images/pull.webp` | https://commons.wikimedia.org/wiki/File:Door_handle.jpg | CC BY 2.0 | marya from San Luis Obispo, USA |
 | push | `images/push.webp` | https://commons.wikimedia.org/wiki/File:Set_of_Crash_Bar_Doors.jpg | CC BY-SA 4.0 | Scott Brody |
@@ -49,7 +50,9 @@ Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function wor
 | signs | REMOVED | was a byte-identical copy of level-4 (File:Street_signs.jpg). Signs category now reuses the already-reviewed exit photo. Real Life keeps level-4. | — | — |
 | soup | `images/soup.webp` | https://commons.wikimedia.org/wiki/File:Vegetable_soup.jpg | CC BY-SA 3.0 | ProjectManhattan |
 | stop | `images/stop.webp` | https://commons.wikimedia.org/wiki/File:Blacksburg_apartment_stop_sign_2010.jpg | CC BY-SA 3.0 | Vineet Doshi |
+| tap | `images/tap.webp` | https://commons.wikimedia.org/wiki/File:Tap-gb0fe5d2cc_1920.jpg | CC0 | Vien Hoang |
 | tube | `images/tube.webp` | https://commons.wikimedia.org/wiki/File:%E8%88%92%E5%AE%A2_Shuke_cherry_blossom_enzyme_toothpaste_in_a_tube.jpg | CC BY-SA 4.0 | Nord794ub |
+| well | `images/well.webp` | https://commons.wikimedia.org/wiki/File:Old_wooden_well_01.jpg | CC BY-SA 4.0 | Alx0yago |
 | writing | `images/writing.webp` | https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg | CC BY-SA 4.0 | Petar Milošević |
 | bus | REMOVED | v24 photo was Bus.jpg, a dark night street; v25 replacement (Electric_city_bus,_AUTOSAN_SANCITY_10LFE.jpg) showed readable text, logos and a driver, so it was dropped too. App uses 🚌. | — | — |
 | sun | REMOVED | was Sky_is_blu.jpg — plain blue sky, no sun. App now uses ☀️. | — | — |
@@ -67,3 +70,11 @@ Each image was inspected at full size on 2026-11-28. Known small details, none r
 - pan: a tiny engraved maker's mark on the handle (about 6 px at app size, not words).
 
 Edits: cape and tube are cropped (credit says "Resized, cropped and converted to WebP"); chip, cup, jet and pan are resized and converted only. `bytes` in imagery-sources.json is the shipped WebP size for every v25 image (checked against the files).
+
+## v26 (2026-12-02): remaining weak emoji
+New real photos: path (P-th and the path word), tap, well (a water well). Checked at full size on 2026-12-02. None shows readable text, logos, signs or people.
+- tap: a chrome kitchen tap with a thin stream (Pixabay image, CC0 on Wikimedia Commons). Cropped and resized.
+- well: a roofed wooden water well in a meadow. Resized only.
+- path: a dirt footpath through dry grass (cloudy sky, trees). Cropped and resized. The path is a thin line at 96 px.
+No picture (abstract words; the old emoji misled): wish, wished, last, must, plan, made. Emoji kept because they fit: see `/workspace/audits/read-aloud/v26-AUDIT.md`.
+`bytes` in imagery-sources.json is the shipped WebP size for the three new images.

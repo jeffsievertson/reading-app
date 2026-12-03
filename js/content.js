@@ -62,7 +62,7 @@ window.CONTENT = (function () {
     ['wet', '💧'], ['van', '🚐'], ['yes', '✅'], ['zip', '🤐'], ['box', '📦'],
     ['fox', '🦊']
   ].map(([w, emoji]) => {
-    const imgs = {"map": "map", "pan": "pan", "dog": "dog", "cat": "cat", "cup": "cup", "bed": "bed", "hat": "hat", "jet": "jet", "box": "box"};
+    const imgs = {"map": "map", "pan": "pan", "dog": "dog", "cat": "cat", "cup": "cup", "bed": "bed", "hat": "hat", "jet": "jet", "box": "box", "tap": "tap"};
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
 
@@ -269,7 +269,7 @@ window.CONTENT = (function () {
     ['sock', '🧦'], ['back', '🔙'], ['kick', '🦵'], ['duck', '🦆'],
     ['fill', '🫗'], ['hill', '⛰️'], ['well', '💧'], ['mess', '🧹'],
     ['pass', '🎫'], ['off', '⛔'], ['buzz', '🐝'], ['bills', '🧾']
-  ].map(([w, emoji]) => ({ w, emoji }));
+  ].map(([w, emoji]) => (w === 'well' ? { w, emoji, img: 'well' } : { w, emoji })); // v26: a real water well
   const spellSentences = [
     'I can kick it.',
     'The duck is in the mud.',
@@ -289,7 +289,7 @@ window.CONTENT = (function () {
   const digraphPatterns = [
     { id: 'P-sh',        label: 'sh', letters: 'sh', sound: 'shh',  clipName: 'patterns/sh',        kw: 'shop', pos: 'start', emoji: '🏪', intro: 'These letters are S H.', opts: 'sh,s,ch' },
     { id: 'P-ch',        label: 'ch', letters: 'ch', sound: 'chuh', clipName: 'patterns/ch',        kw: 'chip', pos: 'start', emoji: '🪵', img: 'chip', intro: 'These letters are C H.', opts: 'ch,sh,t' },
-    { id: 'P-th',        label: 'th', listLabel: 'th 🚶', letters: 'th', sound: 'thh',  clipName: 'patterns/th',        kw: 'path', pos: 'end',   emoji: '🚶', intro: 'These letters are T H.', opts: 'th,t,sh' },
+    { id: 'P-th',        label: 'th', listLabel: 'th 🚶', letters: 'th', sound: 'thh',  clipName: 'patterns/th',        kw: 'path', pos: 'end',   emoji: '🚶', img: 'path', intro: 'These letters are T H.', opts: 'th,t,sh' },
     { id: 'P-th-voiced', label: 'th', listLabel: 'th 👉', letters: 'th', sound: 'dhh',  clipName: 'patterns/th-voiced', kw: 'that', pos: 'start', emoji: '👉', intro: 'These letters are T H. They also make this sound.', opts: 'th,t,sh' },
     { id: 'P-wh',        label: 'wh', letters: 'wh', sound: 'wuh',  clipName: 'patterns/wh',        kw: 'when', pos: 'start', emoji: '⏰', intro: 'These letters are W H.', opts: 'wh,w,th' },
     { id: 'P-ng',        label: 'ng', letters: 'ng', sound: 'nng',  clipName: 'patterns/ng',        kw: 'ring', pos: 'end',   emoji: '📞', intro: 'These letters are N G.', opts: 'ng,n,g' }
@@ -301,8 +301,9 @@ window.CONTENT = (function () {
     ['that', '👉'], ['when', '⏰'], ['ring', '📞'], ['long', '📏']
   ].map(([w, emoji]) => {
     // v25: a real photo for chip; much and with are abstract, so no picture (an emoji misled)
-    const imgs = { chip: 'chip' };
-    if (w === 'much' || w === 'with') return { w, emoji: '' };
+    // v26: a real photo for path; wish is abstract, so no picture (the sparkle emoji misled)
+    const imgs = { chip: 'chip', path: 'path' };
+    if (w === 'much' || w === 'with' || w === 'wish') return { w, emoji: '' };
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
   const digraphSentences = [
@@ -324,7 +325,8 @@ window.CONTENT = (function () {
     ['last', '📋'], ['went', '🚶'], ['best', '⭐'], ['must', '❗'], ['hand', '✋'], ['send', '📤'],
     ['jump', '⬆️'], ['camp', '⛺'], ['bank', '🏦'], ['think', '💭'], ['rest', '😴'], ['list', '📝']
   ].map(([w, emoji]) => {
-    return { w, emoji };
+    // v26: last and must are abstract, so no picture (the clipboard and the exclamation mark misled)
+    return (w === 'last' || w === 'must') ? { w, emoji: '' } : { w, emoji };
   });
   const endSentences = [
     'I went to the shop.',
@@ -362,6 +364,7 @@ window.CONTENT = (function () {
     ['slip', '🦶'], ['trip', '🧳'], ['grab', '✊'], ['truck', '🚚'], ['strap', '🎒']
   ].map(([w, emoji]) => {
     const imgs = { stop: 'stop' };
+    if (w === 'plan') return { w, emoji: '' }; // v26: abstract, no picture (the clipboard misled)
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
   const suffixWords = [
@@ -369,6 +372,7 @@ window.CONTENT = (function () {
     ['grabbed', '✊'], ['handed', '🤲'], ['missed', '🚌'], ['fixing', '🔧']
   ].map(([w, emoji]) => {
     const imgs = { boxes: 'box' };
+    if (w === 'wished') return { w, emoji: '' }; // v26: abstract, no picture
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
   const startSentences = [
@@ -504,7 +508,7 @@ window.CONTENT = (function () {
     ['time', '⏱️'], ['like', '👍'], ['ride', '🚴'], ['life', '🌱'],
     ['home', '🏡'], ['hope', '🤞'], ['note', '📝'], ['rule', '📏'],
     ['these', '👉']
-  ].map(([w, emoji]) => (w === 'hope' ? { w, emoji: '' } : { w, emoji })); // v25: hope is abstract, no picture
+  ].map(([w, emoji]) => ((w === 'hope' || w === 'made') ? { w, emoji: '' } : { w, emoji })); // v25: hope, v26: made are abstract, no picture
   const silentSentences = [
     'My name is Sam.',
     'He got home late.',

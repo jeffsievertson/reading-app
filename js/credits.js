@@ -362,6 +362,18 @@ window.PHOTO_CREDITS = [
     "modified": "Resized and converted to WebP."
   },
   {
+    "file": "path.webp",
+    "slug": "path",
+    "subject": "Footpath",
+    "author": "Z3lvs",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Footpath_curving_through_tall_dry_grass_under_cloudy_sky,_Potawatomi_State_Park,_Wisconsin.jpg",
+    "publicDomain": false,
+    "cc0": true,
+    "modified": "Resized, cropped and converted to WebP."
+  },
+  {
     "file": "pizza.webp",
     "slug": "pizza",
     "subject": "Pizza",
@@ -446,6 +458,18 @@ window.PHOTO_CREDITS = [
     "modified": "Resized and converted to WebP."
   },
   {
+    "file": "tap.webp",
+    "slug": "tap",
+    "subject": "Water tap",
+    "author": "Vien Hoang",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tap-gb0fe5d2cc_1920.jpg",
+    "publicDomain": false,
+    "cc0": true,
+    "modified": "Resized, cropped and converted to WebP."
+  },
+  {
     "file": "tube.webp",
     "slug": "tube",
     "subject": "Toothpaste tube",
@@ -456,6 +480,18 @@ window.PHOTO_CREDITS = [
     "publicDomain": false,
     "cc0": false,
     "modified": "Resized, cropped and converted to WebP."
+  },
+  {
+    "file": "well.webp",
+    "slug": "well",
+    "subject": "Water well",
+    "author": "Alx0yago",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_wooden_well_01.jpg",
+    "publicDomain": false,
+    "cc0": false,
+    "modified": "Resized and converted to WebP."
   },
   {
     "file": "writing.webp",

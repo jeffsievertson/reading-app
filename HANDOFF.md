@@ -1,3 +1,12 @@
+# Handoff – Read Aloud (Dec 2, 2026, v26)
+
+## Latest (v26, local branch v26-pictures on top of 3549585 = v25 live, NOT pushed)
+- **New photos:** tap (a kitchen tap), well (a wooden water well), path (a footpath; also the P-th keyword). Credits on #/credits, sources in tools/imagery-sources.json and .md.
+- **No picture (abstract, the old emoji misled):** wish, wished, last, must, plan, made.
+- **Kept on purpose (fit well enough):** these/that, when/late, life, like, rest, think, went, best, bills, pass, back, top, sat/sit, zero, yes, up. Full word-by-word table: /workspace/audits/read-aloud/v26-AUDIT.md.
+- **Cache** `read-aloud-v26-baccb104`, same stamp in `audio/clips.json`. Stamp rule: first 8 hex of `cat js/app.js js/content.js js/credits.js images/{cape,chip,cup,jet,pan,path,tap,tube,well}.webp | sha256sum`. Recompute if any of those files change (CSS and sw.js are not in it). Audio unchanged.
+- **Tests:** new `tools/v26-pictures-test.mjs`; image-safety accepts v26; v23-levels credits count is 42.
+
 # Handoff – Read Aloud (Nov 28, 2026, v25)
 
 ## Latest (v25, local branch v25-pictures on top of c0439d6 = v24 live, NOT pushed)

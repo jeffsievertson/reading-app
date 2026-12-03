@@ -345,6 +345,17 @@
     "file": "images/pan.webp",
     "checked": "2026-11-28"
   },
+  "path": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Footpath_curving_through_tall_dry_grass_under_cloudy_sky%2C_Potawatomi_State_Park%2C_Wisconsin.jpg/960px-Footpath_curving_through_tall_dry_grass_under_cloudy_sky%2C_Potawatomi_State_Park%2C_Wisconsin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Footpath_curving_through_tall_dry_grass_under_cloudy_sky,_Potawatomi_State_Park,_Wisconsin.jpg",
+    "license": "CC0",
+    "author": "Z3lvs",
+    "mime": "image/jpeg",
+    "bytes": 76572,
+    "title": "File:Footpath curving through tall dry grass under cloudy sky, Potawatomi State Park, Wisconsin.jpg",
+    "file": "images/path.webp",
+    "checked": "2026-12-02"
+  },
   "pizza": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pizza.jpg/960px-Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Pizza.jpg",
@@ -434,6 +445,17 @@
     "reason": "Photo was plain blue sky, no sun. The app now uses the sun emoji.",
     "removedOn": "2026-11-21"
   },
+  "tap": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Tap-gb0fe5d2cc_1920.jpg/960px-Tap-gb0fe5d2cc_1920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tap-gb0fe5d2cc_1920.jpg",
+    "license": "CC0",
+    "author": "Vien Hoang",
+    "mime": "image/jpeg",
+    "bytes": 19500,
+    "title": "File:Tap-gb0fe5d2cc 1920.jpg",
+    "file": "images/tap.webp",
+    "checked": "2026-12-02"
+  },
   "tent": {
     "removed": true,
     "reason": "Unsafe photo (not a tent). File deleted and not kept. The app now uses the tent emoji.",
@@ -459,6 +481,17 @@
     "removed": true,
     "reason": "Photo was a kids' cartoon (Smurfs) glass, not adult imagery. The app now uses the water-drop emoji.",
     "removedOn": "2026-11-21"
+  },
+  "well": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Old_wooden_well_01.jpg/960px-Old_wooden_well_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_wooden_well_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Alx0yago",
+    "mime": "image/jpeg",
+    "bytes": 77354,
+    "title": "File:Old wooden well 01.jpg",
+    "file": "images/well.webp",
+    "checked": "2026-12-02"
   },
   "writing": {
     "page": "https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg",

@@ -38,8 +38,9 @@ const cacheOk = /const CACHE = 'read-aloud-v21-1-' \+ AUDIO_VERSION;/.test(sw)
   || /const CACHE = 'read-aloud-v22-' \+ AUDIO_VERSION;/.test(sw)
   || /const CACHE = 'read-aloud-v23-' \+ AUDIO_VERSION;/.test(sw)
   || /const CACHE = 'read-aloud-v24-' \+ AUDIO_VERSION;/.test(sw)
-  || /const CACHE = 'read-aloud-v25-' \+ AUDIO_VERSION;/.test(sw);
-check('cache name is a post-removal prefix (v21-1 through v25)', cacheOk, sw.match(/const CACHE = [^;]+/)?.[0]);
+  || /const CACHE = 'read-aloud-v25-' \+ AUDIO_VERSION;/.test(sw)
+  || /const CACHE = 'read-aloud-v26-' \+ AUDIO_VERSION;/.test(sw);
+check('cache name is a post-removal prefix (v21-1 through v26)', cacheOk, sw.match(/const CACHE = [^;]+/)?.[0]);
 
 function walk(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
