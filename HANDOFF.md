@@ -7,6 +7,8 @@
 - **Queued fixes:** `tap` removed from the Gaps list in `tools/imagery-sources.md`; `level1-test` now waits on log timestamps (`at`), not on the log length (the log is capped at 300, which made the last letters flaky).
 - **What changed in code:** `js/content.js` (the three no-picture words), `sw.js` (cache name and stamp), `audio/clips.json`, the audio files, `tools/` tests and docs. `credits.js` did not change this time (v26 changed content.js, credits.js and sw.js, not content.js alone).
 - **Cache** `read-aloud-v27-f0ab5ee6`, same stamp in `audio/clips.json`. **New stamp rule:** first 8 hex of `cat js/app.js js/content.js js/credits.js images/{cape,chip,cup,jet,pan,path,tap,tube,well}.webp $(ls audio/human/patterns/*.mp3 | LC_ALL=C sort) | sha256sum`. Recompute if any of those change.
+- **Service worker:** after precaching it now deletes cached clips that are not in the manifest (otherwise the 27 replaced generated sounds would be carried from cache to cache forever). v26→v27 upgrade test: 1389 clips, progress kept, offline plays the new sounds.
+- **level1-test:** takes `LETTERS=xyz`. It failed once on letter x only when the machine was busy (the intro's last two clips did not arrive in 40 s); a clean full rerun passed 32/32.
 - **Tests:** new `tools/whitney-patterns-test.mjs` (27 clips well formed, keys, manifest, stamp, lessons play the new clips); image-safety accepts v27.
 
 ## v26 (local branch v26-pictures on top of 3549585 = v25 live, NOT pushed)
