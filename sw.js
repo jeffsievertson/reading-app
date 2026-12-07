@@ -69,6 +69,12 @@ async function precacheAudio(c) {
     for (let i = 0; i < todo.length; i += 20) { // small batches: gentle on phones
       await Promise.all(todo.slice(i, i + 20).map((u) => c.add(u).catch(() => {})));
     }
+    // v27: drop clips that are no longer in the manifest (e.g. the generated pattern sounds that
+    // Whitney's recording replaced), so they are not carried over from cache to cache forever
+    if (files.length) {
+      const keep = new Set(files.map((f) => new URL('./audio/' + f, self.registration.scope).pathname));
+      for (const r of await c.keys()) { const u = new URL(r.url); if (isClip(u) && !keep.has(u.pathname)) await c.delete(r); }
+    }
   } catch (e) { /* best effort: missing clips fall back to the phone voice */ }
 }
 
