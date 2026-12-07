@@ -1,6 +1,15 @@
-# Handoff – Read Aloud (Dec 2, 2026, v26)
+# Handoff – Read Aloud (Dec 6, 2026, v27)
 
-## Latest (v26, local branch v26-pictures on top of 3549585 = v25 live, NOT pushed)
+## Latest (v27, local branch v27-whitney-patterns on top of 832aeb8 = v26 live, NOT pushed)
+- **Whitney's letter-pair recording:** 27 of the 28 sounds (sh, ch, th, th-voiced, wh, ng, st, nt, nd, mp, nk, lk, pl, tr, dr, fl, sl, gr, str, es, ed, ing, a-e, i-e, o-e, u-e, e-e) are now cut from her recording in `audio/human/patterns/` (same format as her letter clips). **lp was not on the recording** and keeps its old generated clip. The hint "wuh" stays her letter W. Cut map: `tools/audio/whitney-sounds-sources.md`; script `tools/audio/whitney_patterns.py` (needs numpy and ffmpeg only). `build_audio.py` reuses these files and never regenerates or prunes them.
+- **Open questions for Jeffrey's listen** (flags, A/B no-"uh" variants): /workspace/audits/read-aloud/v27-PACKET.md. Nothing here was judged by ear: the bots can't hear audio.
+- **No picture now:** slip, strap, mess (the foot, backpack and broom misled; P-ss also shows none). tin, pin and trip keep their emoji (they fit).
+- **Queued fixes:** `tap` removed from the Gaps list in `tools/imagery-sources.md`; `level1-test` now waits on log timestamps (`at`), not on the log length (the log is capped at 300, which made the last letters flaky).
+- **What changed in code:** `js/content.js` (the three no-picture words), `sw.js` (cache name and stamp), `audio/clips.json`, the audio files, `tools/` tests and docs. `credits.js` did not change this time (v26 changed content.js, credits.js and sw.js, not content.js alone).
+- **Cache** `read-aloud-v27-f0ab5ee6`, same stamp in `audio/clips.json`. **New stamp rule:** first 8 hex of `cat js/app.js js/content.js js/credits.js images/{cape,chip,cup,jet,pan,path,tap,tube,well}.webp $(ls audio/human/patterns/*.mp3 | LC_ALL=C sort) | sha256sum`. Recompute if any of those change.
+- **Tests:** new `tools/whitney-patterns-test.mjs` (27 clips well formed, keys, manifest, stamp, lessons play the new clips); image-safety accepts v27.
+
+## v26 (local branch v26-pictures on top of 3549585 = v25 live, NOT pushed)
 - **New photos:** tap (a kitchen tap), well (a wooden water well), path (a footpath; also the P-th keyword). Credits on #/credits, sources in tools/imagery-sources.json and .md.
 - **No picture (abstract, the old emoji misled):** wish, wished, last, must, plan, made.
 - **Kept on purpose (fit well enough):** these/that, when/late, life, like, rest, think, went, best, bills, pass, back, top, sat/sit, zero, yes, up. Full word-by-word table: /workspace/audits/read-aloud/v26-AUDIT.md.

@@ -1,5 +1,7 @@
 # Pattern / digraph sounds (v21)
 
+> **v27:** 27 of the 28 sounds in these tables are now Whitney's recording (`audio/human/patterns/`; see the v27 section of `whitney-sounds-sources.md`). Only `lp` still uses the temporary Kokoro clip. The tables below describe the earlier Kokoro cuts.
+
 Temporary Kokoro-82M `af_heart` cuts, one file per sound under `audio/patterns/`.
 Mapped in `audio/clips.json` as `patterns.sh`, `patterns.ch`, `patterns.th`,
 `patterns.th-voiced`, `patterns.wh`, `patterns.ng` (clip names `patterns/<id>`).

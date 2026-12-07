@@ -141,14 +141,16 @@ const spokenKeys = (p) => p.evaluate(() => window.Speech.debugLog().map((e) => e
   await p.goto(BASE + '#/level/1'); await p.waitForSelector('.item.letter');
   await p.waitForFunction(() => window.Speech.clipCount() > 400);
   const bad = [], badHuman = [];
-  for (const l of 'abcdefghijklmnopqrstuvwxyz') {
+  for (const l of (process.env.LETTERS || 'abcdefghijklmnopqrstuvwxyz')) {  // LETTERS=xyz to re-run a few
     const it = await p.evaluate((l) => window.CONTENT.letters.find((x) => x.l === l), l);
     await p.evaluate(() => window.Speech.stop());
-    const n0 = (await p.evaluate(() => window.Speech.debugLog().length));
+    // Key off timestamps, not log length: the speech log is a rolling window (LOG_MAX 300), so by the
+    // last letters its length no longer grows and a length-based wait returned before the keyword clips.
+    const t0 = (await p.evaluate(() => Date.now()));
     await p.locator('.item.letter', { hasText: new RegExp('^' + l + '$') }).tap();
     await p.waitForSelector('.big-letter');
-    await p.waitForFunction((n0) => { const L = window.Speech.debugLog(); return L.length - n0 >= 8 || L.length >= 300; }, n0, { timeout: 40000 }).catch(() => {});
-    const L = (await p.evaluate(() => window.Speech.debugLog())).slice(n0);
+    await p.waitForFunction((t0) => window.Speech.debugLog().filter((e) => e.at >= t0).length >= 8, t0, { timeout: 40000 }).catch(() => {});
+    const L = (await p.evaluate(() => window.Speech.debugLog())).filter((e) => e.at >= t0);
     if (l === 'a' || l === 'e') await p.screenshot({ path: SHOTS + (l === 'a' ? '23-letter-intro-a.png' : '24-letter-intro-e.png') });
     const keys = L.map((e) => e.key);
     const intro = it.pos === 'end' ? 'this letter makes the sound at the end of' : 'this letter makes the first sound in';
@@ -183,25 +185,25 @@ const spokenKeys = (p) => p.evaluate(() => window.Speech.debugLog().map((e) => e
       sk.some(([, v]) => !HUMAN.test(v) || !Object.values(CLIPS.letters).includes(v))) bad.push({ why: 'sound keys', sk });
   check('every letter A–Z resolves to its human recording (clips.json, precache list, build report, served)', !bad.length, bad);
   const { ctx, p } = await page();
-  const clipsAfter = async (n0) => (await p.evaluate(() => window.Speech.debugLog())).slice(n0).filter((e) => e.how === 'clip' && /^letters\//.test(e.key));
+  const clipsAfter = async (t0) => (await p.evaluate((t0) => window.Speech.debugLog().filter((e) => e.at >= t0), t0)).filter((e) => e.how === 'clip' && /^letters\//.test(e.key));
   const human = (L, l) => L.length > 0 && L.every((e) => e.key === 'letters/' + l && e.url && e.url.endsWith(CLIPS.letters[e.key]) && HUMAN.test(CLIPS.letters[e.key]));
   await p.goto(BASE + '#/lesson/L1-m'); await p.waitForSelector('.big-letter');
   await p.waitForFunction(() => window.Speech.clipCount() > 400); await p.waitForTimeout(500);
   await p.evaluate(() => window.Speech.stop());
-  let n0 = (await p.evaluate(() => window.Speech.debugLog().length));
+  let t0 = (await p.evaluate(() => Date.now()));
   await p.locator('.foot .icon-btn').first().tap(); await p.waitForTimeout(4000);
-  let L = await clipsAfter(n0);
+  let L = await clipsAfter(t0);
   check('letter lesson 🔊 button plays the human M clip', human(L, 'm'), L);
   await p.evaluate(() => window.Speech.stop());
-  n0 = (await p.evaluate(() => window.Speech.debugLog().length));
+  t0 = (await p.evaluate(() => Date.now()));
   await p.locator('.big-letter').tap(); await p.waitForTimeout(4000);
-  L = await clipsAfter(n0);
+  L = await clipsAfter(t0);
   check('tapping the big letter plays the human M clip', human(L, 'm'), L);
   await p.goto(BASE + '#/lesson/L2-sat'); await p.waitForSelector('.tile-letter'); await p.waitForTimeout(500);
   await p.evaluate(() => window.Speech.stop());
-  n0 = (await p.evaluate(() => window.Speech.debugLog().length));
+  t0 = (await p.evaluate(() => Date.now()));
   await p.locator('.tile-letter').nth(2).tap(); await p.waitForTimeout(1200);
-  L = await clipsAfter(n0);
+  L = await clipsAfter(t0);
   check('Level 2 letter tile 🔊 plays the human T clip', human(L, 't'), L);
   await ctx.close();
 }

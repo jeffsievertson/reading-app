@@ -320,7 +320,8 @@ def main():
         letter_info.append({'letter': l, 'keyword': L['kw'], 'file': rel, 'recipe': how,
                             'source': 'human recording' if is_human else 'kokoro word cut'})
 
-    # ---- digraph / pattern sounds (one file per sound; swap later for Whitney)
+    # ---- digraph / pattern sounds (one file per sound). v27: 27 of 28 are Whitney's recording
+    # (human/patterns/, made by whitney_patterns.py); only lp still comes from Kokoro.
     pat_hash = sha(open(os.path.join(HERE, 'patterns.py')).read(), open(os.path.join(HERE, 'phonics.py')).read(), VOICE)
     pattern_files = {}
     pattern_info = []
@@ -338,7 +339,13 @@ def main():
         dest = os.path.join(ROOT, 'audio', rel)
         prev = existing_patterns.get('patterns/' + pid)
         prev_path = os.path.join(ROOT, 'audio', prev) if prev else ''
-        if pid not in VCE_REMAKE and prev and os.path.exists(prev_path) and not a.force:
+        if prev and prev.startswith('human/patterns/') and os.path.exists(prev_path):
+            # v27: Whitney's recording (cut by tools/audio/whitney_patterns.py). Never regenerate
+            # or prune these with Kokoro, even with --force.
+            rel, dest = prev, prev_path
+            reused += 1
+            how = "reused (Whitney's recording, tools/audio/whitney_patterns.py)"
+        elif pid not in VCE_REMAKE and prev and os.path.exists(prev_path) and not a.force:
             rel, dest = prev, prev_path
             reused += 1
             how = 'reused (kept existing pattern file)'

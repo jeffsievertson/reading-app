@@ -1,7 +1,7 @@
 # Licenses and third-party content
 
 ## Summary
-**No third-party code, libraries, fonts, or CDNs are shipped.** Third-party-derived content is audio and adult lesson photos: the generated voice clips (Apache-2.0 model) and the 26 Level 1 letter sounds (Whitney’s recording, arranged for this app). See below.
+**No third-party code, libraries, fonts, or CDNs are shipped.** Third-party-derived content is audio and adult lesson photos: the generated voice clips (Apache-2.0 model) the 26 Level 1 letter sounds and the letter-pair sounds (Whitney’s recordings, arranged for this app). See below.
 
 | Item | Source | License |
 |---|---|---|
@@ -12,8 +12,9 @@
 | Lesson word lists, sentences, sign/menu/form text | Written for this project (common English words) | Same as code |
 | Bible verses (Level 4) | **King James Version** (Authorized Version, standard 1769 text) | **Public domain in the United States.** (In the UK the KJV is under perpetual Crown patent; this app is intended for US use.) No other translations are used. |
 | Emoji (e.g. ☀️ 🍎 🔊) | Unicode characters drawn by the phone's own system emoji font; no emoji images are bundled | Not distributed by this app |
-| Natural-voice audio clips (`audio/af_heart/`, `audio/clips.json`) | Generated for this project with the **Kokoro-82M** v1.0 text-to-speech model (by hexgrad, https://huggingface.co/hexgrad/Kokoro-82M), voice `af_heart`, run locally with **kokoro-onnx** | Kokoro-82M model and voices: **Apache License 2.0**. The audio is our own output of that model. (The letter sounds themselves are human recordings; see the next row.) |
+| Natural-voice audio clips (`audio/af_heart/`, `audio/clips.json`) | Generated for this project with the **Kokoro-82M** v1.0 text-to-speech model (by hexgrad, https://huggingface.co/hexgrad/Kokoro-82M), voice `af_heart`, run locally with **kokoro-onnx** | Kokoro-82M model and voices: **Apache License 2.0**. The audio is our own output of that model. (The letter sounds and letter-pair sounds are human recordings; see the next rows.) |
 | Level 1 letter sounds (`audio/human/letters/`) | **Whitney** (voice talent); recording arranged by Jeffrey Sievertson for Read Aloud, received 2026-10-27. Source `tools/audio/human/whitney-alphabet-pronunciations.m4a`. Cut map in `tools/audio/whitney-sounds-sources.md`. | Created for this app — attribute Whitney as letter-sound voice talent. |
+| Letter-pair and silent-e sounds (`audio/human/patterns/`, 27 clips) | **Whitney** (voice talent); recording arranged by Jeffrey Sievertson for Read Aloud, received 2026-12-06. Source `tools/audio/human/whitney-phonics-sounds-2026-12-06.m4a`. Cut map in `tools/audio/whitney-sounds-sources.md`. | Created for this app — attribute Whitney as voice talent. |
 | Fallback voices / speech recognition | The phone's built-in Web Speech API (Apple/Google/OS voices) | Provided by the browser/OS; not distributed by this app |
 | Word bank / streak / milestones (`js/rewards.js`) | Written for this project; no libraries | Same as code |
 | Success/error tones | Generated at runtime with the Web Audio API (sine waves) | Same as code |
@@ -32,6 +33,15 @@ subject “Alphabet pronunciations”). Q is taught as /kw/ (her “qua” take)
 “cue”. Timestamps and processing notes: `tools/audio/whitney-sounds-sources.md`.
 Kokoro still speaks the intro frame (“This is the letter … It makes the sound …”); only the
 phoneme clips are Whitney’s.
+
+## Letter-pair and silent-e sounds attribution (Whitney, 2026-12-06)
+The sounds for sh, ch, th (two), wh, ng, the end blends (st, nt, nd, mp, nk, lk), the start
+blends (pl, tr, dr, fl, sl, gr, str), -es, -ed, -ing and the five silent-e long vowels
+(`audio/human/patterns/`, 27 clips) are cut from a second recording by **Whitney** (phonics
+sounds), arranged by Jeffrey Sievertson for this app (received 2026-12-06). Source
+`tools/audio/human/whitney-phonics-sounds-2026-12-06.m4a`; cut map in
+`tools/audio/whitney-sounds-sources.md`. The lp sound was not on the recording and still uses
+the generated clip.
 
 **Historical (v15 and earlier):** letter sounds were adapted from Wikimedia Commons recordings
 by Peter Isotalo, Denelson83, and Octane (CC BY-SA 3.0 / public domain). Those source `.ogg`

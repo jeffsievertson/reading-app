@@ -4,7 +4,7 @@ Checked: **2026-10-26**. Files under `images/*.webp` (ffmpeg scale ~640px, quali
 
 Allowed licenses only: Unsplash License, Pexels License, CC0, public domain, CC BY / CC BY-SA (with attribution). No NC/ND. No account required for these downloads.
 
-Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function words (sat, sit, pin, tin, tap, man, nap, mad, dad, dig, pig, top, kid, red, ten, hen, run, hot, bug, leg, yes, zip, fox, nut, insect, gas, octopus, up, run-kw, queen, zero); form field labels (Name, Address, …); Level 3 sight words and sentences.
+Gaps (no suitable free adult photo found; emoji/CSS only): abstract/function words (sat, sit, pin, tin, man, nap, mad, dad, dig, pig, top, kid, red, ten, hen, run, hot, bug, leg, yes, zip, fox, nut, insect, gas, octopus, up, run-kw, queen, zero); form field labels (Name, Address, …); Level 3 sight words and sentences.
 
 | Slug | File | Source page / URL | License | Author / credit |
 |---|---|---|---|---|
@@ -78,3 +78,6 @@ New real photos: path (P-th and the path word), tap, well (a water well). Checke
 - path: a dirt footpath through dry grass (cloudy sky, trees). Cropped and resized. The path is a thin line at 96 px.
 No picture (abstract words; the old emoji misled): wish, wished, last, must, plan, made. Emoji kept because they fit: see `/workspace/audits/read-aloud/v26-AUDIT.md`.
 `bytes` in imagery-sources.json is the shipped WebP size for the three new images.
+
+## v27 (2026-12-06): more no-picture words
+slip, strap and mess have no picture (the foot, the backpack and the broom misled). tin and pin keep their emoji (a can, a pushpin fit), and trip keeps the suitcase (a journey). `tap` was removed from the Gaps list above (it has had a photo since v26).

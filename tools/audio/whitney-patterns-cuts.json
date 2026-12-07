@@ -1,0 +1,177 @@
+{
+ "source": "whitney-phonics-sounds-2026-12-06.m4a",
+ "cuts": {
+  "sh": {
+   "item": 1,
+   "start": 12.26,
+   "end": 12.81,
+   "endNoSchwa": 12.5,
+   "variant": "full"
+  },
+  "ch": {
+   "item": 2,
+   "start": 22.39,
+   "end": 22.95,
+   "endNoSchwa": 22.59,
+   "variant": "full"
+  },
+  "th": {
+   "item": 3,
+   "start": 38.57,
+   "end": 38.89,
+   "variant": "full"
+  },
+  "th-voiced": {
+   "item": 4,
+   "start": 50.79,
+   "end": 51.22,
+   "variant": "full"
+  },
+  "wh": {
+   "item": 5,
+   "start": 62.97,
+   "end": 63.3,
+   "variant": "full"
+  },
+  "ng": {
+   "item": 6,
+   "start": 73.56,
+   "end": 74.42,
+   "variant": "full"
+  },
+  "st": {
+   "item": 7,
+   "start": 88.73,
+   "end": 89.14,
+   "variant": "full"
+  },
+  "nt": {
+   "item": 8,
+   "start": 97.41,
+   "end": 98.12,
+   "variant": "full"
+  },
+  "nd": {
+   "item": 9,
+   "start": 107.33,
+   "end": 108.42,
+   "variant": "full"
+  },
+  "mp": {
+   "item": 10,
+   "start": 115.48,
+   "end": 116.09,
+   "variant": "full"
+  },
+  "nk": {
+   "item": 11,
+   "start": 126.35,
+   "end": 126.91,
+   "variant": "full"
+  },
+  "lk": {
+   "item": 12,
+   "start": 135.3,
+   "end": 135.82,
+   "variant": "full"
+  },
+  "lp": {
+   "item": 13,
+   "missing": true
+  },
+  "pl": {
+   "item": 14,
+   "start": 151.82,
+   "end": 152.24,
+   "endNoSchwa": 151.98,
+   "variant": "full"
+  },
+  "tr": {
+   "item": 15,
+   "start": 164.7,
+   "end": 165.08,
+   "endNoSchwa": 164.87,
+   "variant": "full"
+  },
+  "dr": {
+   "item": 16,
+   "start": 173.97,
+   "end": 174.31,
+   "variant": "full"
+  },
+  "fl": {
+   "item": 17,
+   "start": 184.07,
+   "end": 184.39,
+   "variant": "full"
+  },
+  "sl": {
+   "item": 18,
+   "start": 193.09,
+   "end": 193.55,
+   "endNoSchwa": 193.31,
+   "variant": "full"
+  },
+  "gr": {
+   "item": 19,
+   "start": 201.92,
+   "end": 202.27,
+   "variant": "full"
+  },
+  "str": {
+   "item": 20,
+   "start": 216.78,
+   "end": 217.39,
+   "endNoSchwa": 217.11,
+   "variant": "full"
+  },
+  "es": {
+   "item": 21,
+   "start": 230.48,
+   "end": 230.98,
+   "variant": "full"
+  },
+  "ed-id": {
+   "item": 22,
+   "start": 243.42,
+   "end": 243.95,
+   "variant": "full"
+  },
+  "ing": {
+   "item": 23,
+   "start": 251.93,
+   "end": 252.53,
+   "variant": "full"
+  },
+  "a-e": {
+   "item": 24,
+   "start": 271.58,
+   "end": 272.25,
+   "variant": "full"
+  },
+  "i-e": {
+   "item": 25,
+   "start": 286.03,
+   "end": 286.78,
+   "variant": "full"
+  },
+  "o-e": {
+   "item": 26,
+   "start": 301.22,
+   "end": 302.32,
+   "variant": "full"
+  },
+  "u-e": {
+   "item": 27,
+   "start": 339.22,
+   "end": 340.55,
+   "variant": "full"
+  },
+  "e-e": {
+   "item": 28,
+   "start": 348.82,
+   "end": 349.85,
+   "variant": "full"
+  }
+ }
+}

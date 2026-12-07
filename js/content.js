@@ -252,7 +252,7 @@ window.CONTENT = (function () {
     { id: 'P-ck', label: 'ck', letters: 'ck', sound: 'kuh',  clipName: 'letters/k', kw: 'sock', pos: 'end',   emoji: '🧦', intro: 'These letters are C K.', opts: 'ck,k,s' },
     { id: 'P-ff', label: 'ff', letters: 'ff', sound: 'fff',  clipName: 'letters/f', kw: 'off',  pos: 'end',   emoji: '⛔', intro: 'These letters are F F.', opts: 'ff,f,ss' },
     { id: 'P-ll', label: 'll', letters: 'll', sound: 'lll',  clipName: 'letters/l', kw: 'fill', pos: 'end',   emoji: '🫗', intro: 'These letters are L L.', opts: 'll,l,ss' },
-    { id: 'P-ss', label: 'ss', letters: 'ss', sound: 'sss',  clipName: 'letters/s', kw: 'mess', pos: 'end',   emoji: '🧹', intro: 'These letters are S S.', opts: 'ss,s,ff' },
+    { id: 'P-ss', label: 'ss', letters: 'ss', sound: 'sss',  clipName: 'letters/s', kw: 'mess', pos: 'end',   emoji: '', intro: 'These letters are S S.', opts: 'ss,s,ff' },
     { id: 'P-zz', label: 'zz', letters: 'zz', sound: 'zzz',  clipName: 'letters/z', kw: 'buzz', pos: 'end',   emoji: '🐝', intro: 'These letters are Z Z.', opts: 'zz,z,ss' },
     { id: 'P-s',  label: '-s', letters: 's',  sound: 'zzz',  clipName: 'letters/z', kw: 'bills', pos: 'end',  emoji: '🧾',
       intro: 'S at the end of a word can say',
@@ -269,7 +269,7 @@ window.CONTENT = (function () {
     ['sock', '🧦'], ['back', '🔙'], ['kick', '🦵'], ['duck', '🦆'],
     ['fill', '🫗'], ['hill', '⛰️'], ['well', '💧'], ['mess', '🧹'],
     ['pass', '🎫'], ['off', '⛔'], ['buzz', '🐝'], ['bills', '🧾']
-  ].map(([w, emoji]) => (w === 'well' ? { w, emoji, img: 'well' } : { w, emoji })); // v26: a real water well
+  ].map(([w, emoji]) => (w === 'well' ? { w, emoji, img: 'well' } : (w === 'mess' ? { w, emoji: '' } : { w, emoji }))); // v26: a real water well; v27: mess has no picture (a broom is cleaning, not a mess)
   const spellSentences = [
     'I can kick it.',
     'The duck is in the mud.',
@@ -364,7 +364,7 @@ window.CONTENT = (function () {
     ['slip', '🦶'], ['trip', '🧳'], ['grab', '✊'], ['truck', '🚚'], ['strap', '🎒']
   ].map(([w, emoji]) => {
     const imgs = { stop: 'stop' };
-    if (w === 'plan') return { w, emoji: '' }; // v26: abstract, no picture (the clipboard misled)
+    if (w === 'plan' || w === 'slip' || w === 'strap') return { w, emoji: '' }; // v26: plan, v27: slip and strap have no picture (a foot and a backpack misled)
     return imgs[w] ? { w, emoji, img: imgs[w] } : { w, emoji };
   });
   const suffixWords = [

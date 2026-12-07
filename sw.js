@@ -1,7 +1,7 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = 'baccb104'; // v26: remaining weak pictures (tap, well, path photos; wish, wished, last, must, plan, made no picture); audio files unchanged; same stamp in audio/clips.json
-const CACHE = 'read-aloud-v26-' + AUDIO_VERSION;
+const AUDIO_VERSION = 'f0ab5ee6'; // v27: Whitney's 28 letter-pair sounds (audio/human/patterns), slip/strap/mess no picture; same stamp in audio/clips.json
+const CACHE = 'read-aloud-v27-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './js/content.js', './js/credits.js', './js/speech.js', './js/rewards.js', './js/app.js',

@@ -10,6 +10,9 @@
 - `human/letters/` – the 26 letter sounds, cut from real human recordings on Wikimedia
   Commons (CC BY-SA 3.0 / public domain; see `LICENSES.md` and
   `tools/audio/human-sounds-sources.md`), same format.
+- `human/patterns/` – 27 letter-pair, blend, ending and silent-e sounds from Whitney's phonics recording of
+  2026-12-06 (cut by `tools/audio/whitney_patterns.py`, cut map in `tools/audio/whitney-sounds-sources.md`),
+  same format. `patterns/lp-*.mp3` is the one sound still generated (no take of it on the recording).
   File names contain a content hash, so a changed clip always gets a new name.
 
 Do not edit by hand – re-run `tools/audio/build_audio.py` (see the main README).
