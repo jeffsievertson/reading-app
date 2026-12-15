@@ -3,6 +3,7 @@
 // same format as her letter clips. lp has no usable take yet, so it keeps its earlier clip.
 import { chromium } from 'playwright-core';
 import fs from 'fs'; import { execFileSync } from 'child_process'; import crypto from 'crypto';
+import { computeStamp } from './stamp.mjs';
 const ROOT = new URL('../', import.meta.url).pathname;
 const clips = JSON.parse(fs.readFileSync(ROOT + 'audio/clips.json', 'utf8'));
 const cuts = JSON.parse(fs.readFileSync(ROOT + 'tools/audio/whitney-patterns-cuts.json', 'utf8')).cuts;
@@ -30,6 +31,8 @@ const onDisk = []; (function walk(d) { for (const f of fs.readdirSync(d, { withF
 check('manifest (files) equals the mp3 files on disk', JSON.stringify(onDisk.sort()) === JSON.stringify([...clips.files].sort()), { disk: onDisk.length, files: clips.files.length });
 const sw = fs.readFileSync(ROOT + 'sw.js', 'utf8');
 check('sw.js stamp = clips.json version, cache is v28', new RegExp("AUDIO_VERSION = '" + clips.version + "'").test(sw) && /read-aloud-v28-/.test(sw), clips.version);
+// v28: the stamp covers js/speech.js too (tools/stamp.mjs); sw.js and clips.json must carry the recomputed value
+check('stamp in sw.js and clips.json = tools/stamp.mjs (app, content, credits, speech, 9 images, patterns)', clips.version === computeStamp() && sw.includes("AUDIO_VERSION = '" + computeStamp() + "'"), { clips: clips.version, now: computeStamp() });
 // v27 pictures: slip, strap, mess have no picture (P-ss shows none either); tin, pin, trip keep their emoji
 {
   const vm = await import('vm'); const w = {}; vm.runInNewContext(fs.readFileSync(ROOT + 'js/content.js', 'utf8'), { window: w, console });

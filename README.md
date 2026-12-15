@@ -103,9 +103,13 @@ Notes
   listening the 🎤 becomes ⏹ (tap to stop).
 - **Sentences and verses (v28)** keep listening through pauses between words (the browser's
   own end-of-phrase no longer ends the listen). They end when the whole text is heard, after
-  3.5 s of quiet, when the learner taps ⏹ (the words so far are checked), or at a cap of
-  10 s + 2 s per word (30–90 s). If the browser closes the session early on a pause, the app
-  starts a new one (twice at most) and keeps the words. Words, letters, signs: unchanged.
+  3.5 s of quiet once the words heard already match the text (7.5 s of quiet while they don't
+  yet, so a slow reader can work out a word), when the learner taps ⏹ (the words so far are
+  checked), or at a cap of 10 s + 2 s per word (30–90 s). Sound with no words (a fan) ends
+  like "nothing heard" after the speak window. If the browser closes the session early on a
+  pause, the app starts a new one (twice in a row at most; the count resets whenever new words
+  arrive) and keeps the words. An error after words were heard (e.g. network) still scores
+  them; only a dead mic (not-allowed, audio-capture) fails. Words, letters, signs: unchanged.
 - On an iPhone home-screen app, a dead recognizer drops the mic for the session and the
   instruction becomes "Read it out loud. When you're done, tap the thumbs up."
 - If the mic is blocked/unsupported/turned off in ⚙️ the step is the same no-mic path

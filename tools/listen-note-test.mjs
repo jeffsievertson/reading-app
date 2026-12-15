@@ -55,8 +55,9 @@ for (const [id, tag] of CASES) {
   await p.waitForFunction(() => window.__rec, null, { timeout: 5000 });
   await p.waitForTimeout(300);
   await p.evaluate(() => window.__finish('zzz nope'));
-  // v28: sentences and verses keep listening for 3.5 s of quiet after the last words; the rest end at once
-  await p.waitForTimeout(tag === 'sentence' || tag === 'verse' ? 4200 : 400);
+  // v28: sentences and verses keep listening after the last words: 7.5 s of quiet while the words don't match the
+  // text yet ('zzz nope' doesn't), 3.5 s once they do; the rest end at once
+  await p.waitForTimeout(tag === 'sentence' || tag === 'verse' ? 8300 : 400);
   check(`${tag}: ring gone after listening ends`, (await p.locator('.mic-ring').count()) === 0);
   check(`${tag}: still no listen note`, (await note.count()) === 0);
   check(`${tag}: no page errors`, errors.length === 0, errors);

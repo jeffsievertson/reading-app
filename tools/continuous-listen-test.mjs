@@ -32,6 +32,7 @@ async function open(id, mode, script) {
           if (s < base - 50) continue;            // already said before this session started
           const words = text.split(' ');
           tm(() => { me.onsoundstart && me.onsoundstart(); me.onspeechstart && me.onspeechstart(); }, s - base);
+          if (!text) continue;                    // sound only (a fan, a TV): never any words
           if (!this.continuous) {
             if (!first) break; first = false;     // continuous=false: one phrase only, then the session ends ~1 s after the pause
             tm(() => { sess.push({ t: text, final: true }); send(); me.onend && me.onend(); }, e + 1000 - base);
@@ -41,6 +42,10 @@ async function open(id, mode, script) {
           words.forEach((w, i) => tm(() => { sess[sess.length > 0 && !sess[sess.length - 1].final ? sess.length - 1 : sess.length] = { t: words.slice(0, i + 1).join(' '), final: false }; send(); }, s + (e - s) * (i + 1) / words.length - base));
           tm(() => { sess[sess.length - 1] = { t: text, final: true }; send(); if (mode === 'ios-ends') me.onend && me.onend(); }, e + 900 - base);
           if (mode === 'ios-ends') break;
+          if (mode === 'net-error' || mode === 'denied') {   // the recognizer dies with an error right after the first phrase
+            tm(() => { me.onerror && me.onerror({ error: mode === 'denied' ? 'not-allowed' : 'network' }); me.onend && me.onend(); }, e + 1000 - base);
+            break;
+          }
         }
       }
       stop() { if (this.dead) return; this.dead = true; this.onend && this.onend(); }
@@ -54,7 +59,7 @@ async function open(id, mode, script) {
   await p.waitForSelector('.say-target');
   await p.waitForTimeout(400);
   // record what listen() resolves with
-  await p.evaluate(() => { const S = window.Speech; const o = S.listen; window.__res = []; S.listen = (opts) => { window.__opts = { continuous: opts.continuous, maxListen: opts.maxListen, pauseMs: opts.pauseMs, hasIsDone: !!opts.isDone }; const t = Date.now(); return o(opts).then((r) => { window.__res.push({ ...r, ms: Date.now() - t }); return r; }); }; });
+  await p.evaluate(() => { const S = window.Speech; const o = S.listen; window.__res = []; S.listen = (opts) => { window.__opts = { continuous: opts.continuous, maxListen: opts.maxListen, pauseMs: opts.pauseMs, slow: opts.slowPauseMs, hasIsDone: !!opts.isDone, hasIsGood: !!opts.isGood, listenWindow: opts.timeout }; const t = Date.now(); return o(opts).then((r) => { window.__res.push({ ...r, ms: Date.now() - t }); return r; }); }; });
   return { ctx, p, errors };
 }
 const res = (p) => p.evaluate(() => window.__res);
@@ -109,13 +114,63 @@ for (const mode of ['normal', 'ios-ends']) {
   check('word: not continuous, normal one-shot result', o && !o.continuous && fl[0].continuous === false && r[0] && r[0].ok && r[0].alts[0] === 'cat', { o, fl, r });
   await ctx.close();
 }
-// 5. long pause (4 s) mid-verse ends the listen with what was heard (does not hang to the cap)
+// 5. slow reader: a 5 s pause between phrases (words so far do NOT match yet) must not end the listen (v28 follow-up 1)
 {
-  const { ctx, p } = await open(VID, 'normal', [[500, 1300, 'I can do'], [6000, 7000, 'all things']]);
+  const { ctx, p } = await open(VID, 'normal', [[500, 1300, 'I can do'], [6300, 7300, 'all things through Christ'], [8900, 9900, 'which strengtheneth me']]);
+  await p.locator('.foot .mic').click();
+  await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 25000 }).catch(() => {});
+  const r = await res(p); const o = await p.evaluate(() => window.__opts);
+  check('slow reader: app passes slowPauseMs 7500 and isGood', o && o.slow === 7500 && o.hasIsGood, o);
+  check('slow reader: a 5 s pause mid-verse does not end the listen; the whole verse is heard', r[0] && r[0].ok && /strengtheneth me/.test(r[0].alts[0]) && (await ok(p)), r);
+  await ctx.close();
+}
+// 6. words that do not match, then quiet: waits the long window (~7.5 s) and then scores them
+{
+  const { ctx, p } = await open(VID, 'normal', [[500, 1300, 'I can do']]);
   await p.locator('.foot .mic').click();
   await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 15000 }).catch(() => {});
   const r = await res(p);
-  check('4 s of quiet after words: listen ends with the words so far', r[0] && r[0].ok && r[0].alts[0] === 'I can do' && r[0].ms < 7000, r);
+  check('non-matching words then quiet: ends after the long window (7 to 11 s), with the words', r[0] && r[0].ok && r[0].alts[0] === 'I can do' && r[0].ms > 7000 && r[0].ms < 11000, r);
+  await ctx.close();
+}
+// 7. words that already match (last word misheard so early finish does not fire), then quiet: short 3.5 s window
+{
+  const { ctx, p } = await open(VID, 'normal', [[500, 4000, 'I can do all things through Christ which strengtheneth thee']]);
+  await p.locator('.foot .mic').click();
+  await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 15000 }).catch(() => {});
+  const r = await res(p);
+  check('matching words then quiet: ends about 3.5 s after the last words (not 7.5 s)', r[0] && r[0].ok && r[0].ms > 4000 + 3000 && r[0].ms < 4000 + 5500, r);
+  await ctx.close();
+}
+// 8. iPhone-like: the session ends after EVERY phrase; 4 phrases (more than 2 restarts) must all be kept (follow-up 2)
+{
+  const { ctx, p } = await open(VID, 'ios-ends', [[500, 1100, 'I can do'], [2700, 3300, 'all things'], [4900, 5500, 'through Christ'], [7100, 7700, 'which strengtheneth me']]);
+  await p.locator('.foot .mic').click();
+  await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 25000 }).catch(() => {});
+  const r = await res(p); const st = await p.evaluate(() => window.__starts);
+  check('ios-ends, 4 phrases: whole verse kept, 4 sessions', r[0] && r[0].ok && /which strengtheneth me/.test(r[0].alts[0]) && /^i can do all things through christ/i.test(r[0].alts[0]) && st >= 4, { r, st });
+  await ctx.close();
+}
+// 9. error after words: network drop keeps the words; a dead mic does not (follow-up 3)
+for (const [mode, wantOk, err] of [['net-error', true, null], ['denied', false, 'not-allowed']]) {
+  const { ctx, p } = await open(VID, mode, [[500, 1300, 'I can do'], [3500, 4500, 'all things']]);
+  await p.locator('.foot .mic').click();
+  await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 12000 }).catch(() => {});
+  const r = await res(p);
+  if (wantOk) check(mode + ': words heard before a network error are scored (ok, "I can do")', r[0] && r[0].ok && r[0].alts[0] === 'I can do', r);
+  else check(mode + ': a not-allowed error is still a hard failure', r[0] && !r[0].ok && r[0].error === err, r);
+  await ctx.close();
+}
+// 10. sound with no words (a fan): listen ends like "nothing heard" after the speak window from the first sound, not at the 30-90 s cap (follow-up 4)
+{
+  const { ctx, p } = await open(VID, 'normal', [[500, 900, '']]);
+  await p.locator('.foot .mic').click();
+  await p.waitForFunction(() => window.__res.length > 0, null, { timeout: 20000 }).catch(() => {});
+  const r = await res(p);
+  const win = await p.evaluate(() => window.__opts.listenWindow);
+  check('sound only: no-speech (timedOut) after about the speak window (9 to 14 s), not the cap', r[0] && !r[0].ok && r[0].error === 'no-speech' && r[0].timedOut && r[0].ms > 9000 && r[0].ms < 14000, r);
+  await p.waitForTimeout(500);
+  check('sound only: the app says it did not hear (status 🔇) and the mic is ready again', (await p.locator('.foot .mic .ico').textContent()) === '🎤', await p.locator('.status').allTextContents());
   await ctx.close();
 }
 await b.close();

@@ -612,10 +612,16 @@ window.Speech = (function () {
    *                    recognizer's own "end of phrase" no longer ends the listen (continuous=false made
    *                    Chrome / Edge / Safari stop after the first short pause and score only that first
    *                    phrase). It ends when opts.isDone(alts) says the whole text was heard, after
-   *                    opts.pauseMs (default 3500) with no new words, on finishListen() (the Stop button),
-   *                    or at the maxListen cap. Interim results are on so every new word restarts the pause.
+   *                    a quiet spell after the last words (opts.pauseMs, default 3500, once opts.isGood says the words
+   *                    heard already match the text; opts.slowPauseMs, default 7500, until then, so a slow reader who
+   *                    stops to work out a word is not cut off), on finishListen() (the Stop button), or at the
+   *                    maxListen cap. Sound with no words at all (a fan, a TV) ends like "nothing heard" after the speak
+   *                    window (opts.timeout) counted from the first sound. Interim results are on so every new word
+   *                    restarts the quiet timer.
    * opts.isDone        continuous only: (alts) => true when everything expected has been heard
-   * opts.pauseMs       continuous only: silence after the last words that ends the listen (ms)
+   * opts.pauseMs       continuous only: quiet after the last words that ends the listen once they match (ms)
+   * opts.slowPauseMs   continuous only: quiet that ends the listen while the words do not match yet (ms)
+   * opts.isGood        continuous only: (alts) => true when the words heard so far already match the text
    */
   function listen(opts = {}) {
     return new Promise((resolve) => {
@@ -642,6 +648,22 @@ window.Speech = (function () {
       session.finish = () => { if (lastAlts) { end({ ok: true, alts: lastAlts }); return true; } end({ ok: false, error: 'cancelled' }); return false; };
       const cont = !!opts.continuous;
       const pauseMs = Math.max(1000, opts.pauseMs || 3500);
+      const slowPauseMs = Math.max(pauseMs, opts.slowPauseMs || 7500);
+      // How long the quiet may last now: short once the words match the text, longer while they don't.
+      const quietMs = () => {
+        let good = false;
+        try { good = !!(opts.isGood && lastAlts && opts.isGood(lastAlts)); } catch (e) {}
+        return good ? pauseMs : slowPauseMs;
+      };
+      // Quiet timer (continuous mode). With words: score them. With no words (sound only): "nothing heard".
+      const armQuiet = (ms) => {
+        clearTimeout(tPause);
+        tPause = setTimeout(() => {
+          if (settled) return;
+          if (lastAlts) end({ ok: true, alts: lastAlts });
+          else end({ ok: false, error: 'no-speech', timedOut: true });
+        }, ms);
+      };
       current = session;
 
       const listenMs = Math.max(1000, opts.timeout || 7000);
@@ -661,6 +683,8 @@ window.Speech = (function () {
         // speech began inside the window: don't cut it off; only a generous safety cap remains
         clearTimeout(tMax);
         tMax = setTimeout(() => end(lastAlts ? { ok: true, alts: lastAlts } : { ok: false, error: 'timeout' }), Math.max(1000, opts.maxListen || Math.max(20000, 3 * listenMs)));
+        // continuous: sound that never turns into words must not hold the mic until the cap
+        if (cont && !lastAlts) armQuiet(listenMs);
         try { if (opts.onspeech) opts.onspeech(); } catch (e) {}
       };
 
@@ -691,12 +715,13 @@ window.Speech = (function () {
             if (cont) {
               const alts = collect(ev);
               if (!alts.length) return;
+              if (!lastAlts || lastAlts[0] !== alts[0]) restarts = 0; // new words: a new session may be needed again
               lastAlts = alts; lastResultAt = Date.now();
               markSpeech();
               clearTimeout(tPause);
               if (settled) return;
               if (opts.isDone && opts.isDone(alts)) { end({ ok: true, alts }); return; }
-              tPause = setTimeout(() => { if (lastAlts) end({ ok: true, alts: lastAlts }); }, pauseMs);
+              armQuiet(quietMs());
               return;
             }
             const alts = [];
@@ -713,8 +738,9 @@ window.Speech = (function () {
         r.onnomatch = () => { if (!lastAlts) end({ ok: false, error: 'no-match' }); };
         r.onerror = (ev) => {
           const err = (ev && ev.error) || 'error';
-          // 'no-speech' / 'aborted' after words were heard is just the recognizer closing: score what we have.
-          if (cont && lastAlts && (err === 'no-speech' || err === 'aborted')) { end({ ok: true, alts: lastAlts }); return; }
+          // After words were heard, any error except a dead mic just closes the session (a network drop, 'no-speech',
+          // 'aborted'): score what we have instead of throwing the words away.
+          if (cont && lastAlts && !['not-allowed', 'service-not-allowed', 'audio-capture'].includes(err)) { end({ ok: true, alts: lastAlts }); return; }
           end({ ok: false, error: err });
         };
         r.onend = () => {
@@ -722,7 +748,7 @@ window.Speech = (function () {
           if (cont && lastAlts) {
             // The phone / browser closed the session on a short pause before our own pause time ran out:
             // start a new one and keep adding words (at most twice). Otherwise score what was heard.
-            if (restarts < 2 && Date.now() - lastResultAt < pauseMs - 300) {
+            if (restarts < 2 && Date.now() - lastResultAt < quietMs() - 300) {
               restarts++;
               prefix = lastAlts[0];
               const old = r;

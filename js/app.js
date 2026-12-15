@@ -954,7 +954,7 @@
       ? Math.min(20000, Math.max(8000, Math.ceil((6000 + 500 * String(target).split(/\s+/).filter(Boolean).length) / 1000) * 1000))
       : 7000;
     // v28: sentences and verses keep listening through pauses between words (a slow reader pauses). The listen
-    // ends when the whole text is heard, after 3.5 s of quiet, or when the learner taps ⏹. After the first
+    // ends when the whole text is heard, after 3.5 s of quiet once the words match (7.5 s while they don't yet), or when the learner taps ⏹. After the first
     // words the cap is 10 s + 2 s per word (30 s to 90 s), so a whole verse fits.
     const cont = it.kind === 'sentence' || it.kind === 'verse';
     const normW = (x) => String(x || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
@@ -1044,7 +1044,9 @@
         timeout: listenMs,
         startTimeout,
         continuous: cont,
-        pauseMs: 3500,
+        pauseMs: 3500,       // quiet that ends the listen once the words heard already match the text
+        slowPauseMs: 7500,   // quiet that ends it while they do not (a slow reader working out a word)
+        isGood: cont ? (alts) => S.matches(target, alts, C.homophones) : undefined,
         maxListen,
         isDone: cont ? heardAll : undefined,
         onstart: () => { if (alive() && busy) { status.textContent = '👂'; ring.start(listenMs); } },
