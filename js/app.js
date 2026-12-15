@@ -953,9 +953,21 @@
     const listenMs = (it.kind === 'sentence' || it.kind === 'verse')
       ? Math.min(20000, Math.max(8000, Math.ceil((6000 + 500 * String(target).split(/\s+/).filter(Boolean).length) / 1000) * 1000))
       : 7000;
+    // v28: sentences and verses keep listening through pauses between words (a slow reader pauses). The listen
+    // ends when the whole text is heard, after 3.5 s of quiet, or when the learner taps ⏹. After the first
+    // words the cap is 10 s + 2 s per word (30 s to 90 s), so a whole verse fits.
+    const cont = it.kind === 'sentence' || it.kind === 'verse';
+    const normW = (x) => String(x || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    const targetW = normW(target);
+    const maxListen = cont ? Math.min(90000, Math.max(30000, 10000 + 2000 * targetW.length)) : undefined;
+    // Done early only when the whole text is there: enough words, a good match, and the last word heard.
+    const heardAll = (alts) => alts.some((a) => {
+      const w = normW(a);
+      return w.length >= targetW.length && S.matches(target, [a], C.homophones) && S.matches(targetW[targetW.length - 1], [w[w.length - 1]], C.homophones);
+    });
     const reveal = el('div', { class: 'emoji big reveal' });
     const hear = () => { if (busy) cancel(); S.say(it.kind === 'menu' ? it.t : spoken(it)); };
-    const micBtn = btn('🎤', 'Tap the mic, then say it out loud', () => (busy ? cancel() : listen()), 'mic grow');
+    const micBtn = btn('🎤', 'Tap the mic, then say it out loud', () => (busy ? stopNow() : listen()), 'mic grow');
     const okBtn = btn('👍', 'Continue anyway', () => onContinue(), 'ok-btn grow');
     const what = it.kind === 'sentence' ? 'sentence' : it.kind === 'verse' ? 'verse' : 'it';
     const SAY = {
@@ -1009,6 +1021,12 @@
       try { S.cancelListen(); } catch (e) {}
       setListening(false);
     }
+    // ⏹ while listening: "I'm done". Words already heard are checked; nothing heard just stops.
+    function stopNow() {
+      let scored = false;
+      try { scored = S.finishListen(); } catch (e) {}
+      if (!scored) setListening(false); // nothing heard: same as before, back to the mic at once (no auto-retry)
+    }
     function dropMic(msg) {
       micBlocked = true;
       setHelp([SAY.noMic[what], HELP_EXTRA]);
@@ -1025,6 +1043,10 @@
       return S.listen({
         timeout: listenMs,
         startTimeout,
+        continuous: cont,
+        pauseMs: 3500,
+        maxListen,
+        isDone: cont ? heardAll : undefined,
         onstart: () => { if (alive() && busy) { status.textContent = '👂'; ring.start(listenMs); } },
         onspeech: () => { if (alive() && busy) ring.hearing(); }
       });

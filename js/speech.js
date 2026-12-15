@@ -362,7 +362,13 @@ window.Speech = (function () {
     const ct0 = c.currentTime;
     await sleepCancellable(350);
     if (my !== token) return 'cancel';
-    if (c.currentTime - ct0 < 0.1 && (t - t0) > 0.4) { stopSources(); return 'stall'; }
+    if (c.currentTime - ct0 < 0.1 && (t - t0) > 0.4) {
+      // v28: one coarse clock step (headless Chrome, a busy phone) is not a dead clock: look once more
+      // before giving up. A frozen clock still stalls, 400 ms later.
+      await sleepCancellable(400);
+      if (my !== token) return 'cancel';
+      if (c.currentTime - ct0 < 0.1) { stopSources(); return 'stall'; }
+    }
     const left = (t - c.currentTime) * 1000;
     if (left > 0) await sleepCancellable(left + 20);
     return my === token ? 'ok' : 'cancel';
@@ -602,6 +608,14 @@ window.Speech = (function () {
    * opts.delay         wait after cancelling speech before starting (ms; iOS needs the
    *                    audio session to switch from playback to recording)
    * opts.onstart       called when the recognizer has actually started
+   * opts.continuous    v28, for sentences and verses: keep listening through pauses between words. The
+   *                    recognizer's own "end of phrase" no longer ends the listen (continuous=false made
+   *                    Chrome / Edge / Safari stop after the first short pause and score only that first
+   *                    phrase). It ends when opts.isDone(alts) says the whole text was heard, after
+   *                    opts.pauseMs (default 3500) with no new words, on finishListen() (the Stop button),
+   *                    or at the maxListen cap. Interim results are on so every new word restarts the pause.
+   * opts.isDone        continuous only: (alts) => true when everything expected has been heard
+   * opts.pauseMs       continuous only: silence after the last words that ends the listen (ms)
    */
   function listen(opts = {}) {
     return new Promise((resolve) => {
@@ -611,18 +625,23 @@ window.Speech = (function () {
       try { stop(); } catch (e) {} // don't let the app hear itself / iOS audio-session conflict
       try { releaseAudioForMic(); } catch (e) {}
 
-      let r = null, settled = false, started = false, heard = false, tStart = null, tMax = null, tDelay = null;
+      let r = null, settled = false, started = false, heard = false, tStart = null, tMax = null, tDelay = null, tPause = null;
+      let lastAlts = null, prefix = '', restarts = 0, lastResultAt = 0; // continuous mode
       const session = {};
       const end = (val) => {
         if (settled) return;
         settled = true;
-        clearTimeout(tStart); clearTimeout(tMax); clearTimeout(tDelay);
+        clearTimeout(tStart); clearTimeout(tMax); clearTimeout(tDelay); clearTimeout(tPause);
         if (current === session) current = null;
         detach(r);
         val.started = started;
         resolve(val);
       };
       session.end = end;
+      // Stop button: with words already heard, finish and score them; otherwise just cancel.
+      session.finish = () => { if (lastAlts) { end({ ok: true, alts: lastAlts }); return true; } end({ ok: false, error: 'cancelled' }); return false; };
+      const cont = !!opts.continuous;
+      const pauseMs = Math.max(1000, opts.pauseMs || 3500);
       current = session;
 
       const listenMs = Math.max(1000, opts.timeout || 7000);
@@ -641,39 +660,84 @@ window.Speech = (function () {
         if (!started) markStarted();
         // speech began inside the window: don't cut it off; only a generous safety cap remains
         clearTimeout(tMax);
-        tMax = setTimeout(() => end({ ok: false, error: 'timeout' }), Math.max(1000, opts.maxListen || Math.max(20000, 3 * listenMs)));
+        tMax = setTimeout(() => end(lastAlts ? { ok: true, alts: lastAlts } : { ok: false, error: 'timeout' }), Math.max(1000, opts.maxListen || Math.max(20000, 3 * listenMs)));
         try { if (opts.onspeech) opts.onspeech(); } catch (e) {}
       };
 
+      // Text heard so far in continuous mode: the best guess of every result, plus alternative wordings of the last one.
+      const collect = (ev) => {
+        const res = (ev && ev.results) || [];
+        const best = [];
+        for (let i = 0; i < res.length; i++) { const t = res[i] && res[i][0] && res[i][0].transcript; if (t) best.push(String(t).trim()); }
+        if (!best.length) return [];
+        const alts = [best.join(' ')];
+        const last = res[res.length - 1];
+        const head = best.slice(0, -1).join(' ');
+        for (let j = 1; last && j < last.length; j++) { const t = last[j] && last[j].transcript; if (t) alts.push((head + ' ' + String(t).trim()).trim()); }
+        return alts.map((a) => (prefix + ' ' + a).trim());
+      };
+      const wire = () => {
+        r = new Rec();
+        r.lang = 'en-US';
+        r.interimResults = cont;
+        r.continuous = cont;
+        r.maxAlternatives = 5;
+        r.onstart = markStarted;
+        r.onaudiostart = markStarted;
+        r.onsoundstart = markSpeech;
+        r.onspeechstart = markSpeech;
+        r.onresult = (ev) => {
+          try {
+            if (cont) {
+              const alts = collect(ev);
+              if (!alts.length) return;
+              lastAlts = alts; lastResultAt = Date.now();
+              markSpeech();
+              clearTimeout(tPause);
+              if (settled) return;
+              if (opts.isDone && opts.isDone(alts)) { end({ ok: true, alts }); return; }
+              tPause = setTimeout(() => { if (lastAlts) end({ ok: true, alts: lastAlts }); }, pauseMs);
+              return;
+            }
+            const alts = [];
+            const res = (ev && ev.results) || [];
+            for (let i = 0; i < res.length; i++) {
+              for (let j = 0; j < res[i].length; j++) {
+                const t = res[i][j] && res[i][j].transcript;
+                if (t) alts.push(t);
+              }
+            }
+            end(alts.length ? { ok: true, alts } : { ok: false, error: 'no-match' });
+          } catch (e) { end({ ok: false, error: 'error' }); }
+        };
+        r.onnomatch = () => { if (!lastAlts) end({ ok: false, error: 'no-match' }); };
+        r.onerror = (ev) => {
+          const err = (ev && ev.error) || 'error';
+          // 'no-speech' / 'aborted' after words were heard is just the recognizer closing: score what we have.
+          if (cont && lastAlts && (err === 'no-speech' || err === 'aborted')) { end({ ok: true, alts: lastAlts }); return; }
+          end({ ok: false, error: err });
+        };
+        r.onend = () => {
+          if (settled) return;
+          if (cont && lastAlts) {
+            // The phone / browser closed the session on a short pause before our own pause time ran out:
+            // start a new one and keep adding words (at most twice). Otherwise score what was heard.
+            if (restarts < 2 && Date.now() - lastResultAt < pauseMs - 300) {
+              restarts++;
+              prefix = lastAlts[0];
+              const old = r;
+              try { old.onresult = old.onerror = old.onend = old.onstart = old.onaudiostart = old.onsoundstart = old.onspeechstart = old.onnomatch = null; } catch (e) {}
+              try { wire(); r.start(); return; } catch (e) { /* fall through: score what we have */ }
+            }
+            end({ ok: true, alts: lastAlts });
+            return;
+          }
+          end({ ok: false, error: started ? 'no-speech' : 'ended-early' });
+        };
+      };
       const begin = () => {
         if (settled) return;
-        try {
-          r = new Rec();
-          r.lang = 'en-US';
-          r.interimResults = false;
-          r.continuous = false;
-          r.maxAlternatives = 5;
-          r.onstart = markStarted;
-          r.onaudiostart = markStarted;
-          r.onsoundstart = markSpeech;
-          r.onspeechstart = markSpeech;
-          r.onresult = (ev) => {
-            try {
-              const alts = [];
-              const res = (ev && ev.results) || [];
-              for (let i = 0; i < res.length; i++) {
-                for (let j = 0; j < res[i].length; j++) {
-                  const t = res[i][j] && res[i][j].transcript;
-                  if (t) alts.push(t);
-                }
-              }
-              end(alts.length ? { ok: true, alts } : { ok: false, error: 'no-match' });
-            } catch (e) { end({ ok: false, error: 'error' }); }
-          };
-          r.onnomatch = () => end({ ok: false, error: 'no-match' });
-          r.onerror = (ev) => end({ ok: false, error: (ev && ev.error) || 'error' });
-          r.onend = () => end({ ok: false, error: started ? 'no-speech' : 'ended-early' });
-        } catch (e) { end({ ok: false, error: 'start-failed' }); return; }
+        try { wire(); } catch (e) { end({ ok: false, error: 'start-failed' }); return; }
         // The start watchdog also covers the time a permission prompt is on screen.
         // (If the user is slow to answer it, we give up and the 👍 button takes over.)
         tStart = setTimeout(() => end({ ok: false, error: 'start-timeout' }), startMs);
@@ -686,6 +750,15 @@ window.Speech = (function () {
   function cancelListen() {
     if (current) { try { current.end({ ok: false, error: 'cancelled' }); } catch (e) {} }
     current = null;
+  }
+  /** Stop button: end the current listen now. Words already heard are scored (returns true); nothing heard = cancelled (false). */
+  function finishListen() {
+    const cur = current;
+    if (!cur) return false;
+    let scored = false;
+    try { if (cur.finish) scored = !!cur.finish(); else cur.end({ ok: false, error: 'cancelled' }); } catch (e) {}
+    current = null;
+    return scored;
   }
   function isListening() { return !!current; }
 
@@ -743,6 +816,7 @@ window.Speech = (function () {
     canListen,
     listen,
     cancelListen,
+    finishListen,
     isListening,
     isIOS,
     isIOSStandalone,

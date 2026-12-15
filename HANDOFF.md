@@ -1,3 +1,11 @@
+# Handoff – Read Aloud (Dec 15, 2026, v28)
+
+## Latest (v28, local branch fix/verse-recording-cutoff on top of db040db = v27 live, NOT pushed)
+- **Bug (Jeffrey, Dec 15, Windows PC):** saying a verse, the recording stopped after 1–2 s so he could not finish. **Root cause:** `js/speech.js` made one recognizer with `continuous = false`, and the first result or `onend` ended the whole listen. Chrome / Edge end that kind of session at the first short pause (about 1 s of quiet) and return only the first phrase, so a verse said with pauses was scored on its first words ("I can do") and answered "Not quite". There is no timer bug: the countdown ring is only the speak window before speech starts, and the 20 s cap never fired. **Not confirmed on a real recognizer** (headless Chrome has no speech service): confirmed with a fake recognizer that follows the documented behaviour; see tools/continuous-listen-test.mjs (fails 14 checks on v27, passes on v28).
+- **Fix:** sentences and verses listen with `continuous` + interim results; the listen ends when the whole text is heard, after 3.5 s of quiet, on ⏹ (words so far are checked), or at 10 s + 2 s per word (30–90 s). Early session end (iOS) restarts the recognizer up to twice and keeps the words. Words, letters, signs unchanged. New `Speech.finishListen()`.
+- **Bundled:** speech.js playRun watchdog now re-checks 400 ms later before declaring a stall (one coarse clock step no longer trips it); stale "Kokoro for now" comment in content.js fixed. Cache `read-aloud-v28-12ee2949` (stamp rule as v27; recompute if app.js/content.js/credits.js/images change).
+- **Lesson:** a one-shot recognizer (continuous=false) ends at the first short pause; slow readers pause. Any listen for more than one word must keep listening through pauses and give a Stop button.
+
 # Handoff – Read Aloud (Dec 6, 2026, v27)
 
 ## Latest (v27, local branch v27-whitney-patterns on top of 832aeb8 = v26 live, NOT pushed)

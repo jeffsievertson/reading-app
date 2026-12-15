@@ -98,8 +98,14 @@ Notes
   If you tap 👍 and a recent listen result still matches, that result is scored instead of
   a free pass.
 - Listening can never lock the screen: a watchdog gives up if the recognizer hasn't
-  started within ~3–4 s (first try retried once) and caps listening at 7–12 s. While
+  started within ~3–4 s (first try retried once). Nothing heard in the speak window
+  (7 s for a word, 8–20 s for a sentence or verse) = "I didn’t hear that". While
   listening the 🎤 becomes ⏹ (tap to stop).
+- **Sentences and verses (v28)** keep listening through pauses between words (the browser's
+  own end-of-phrase no longer ends the listen). They end when the whole text is heard, after
+  3.5 s of quiet, when the learner taps ⏹ (the words so far are checked), or at a cap of
+  10 s + 2 s per word (30–90 s). If the browser closes the session early on a pause, the app
+  starts a new one (twice at most) and keeps the words. Words, letters, signs: unchanged.
 - On an iPhone home-screen app, a dead recognizer drops the mic for the session and the
   instruction becomes "Read it out loud. When you're done, tap the thumbs up."
 - If the mic is blocked/unsupported/turned off in ⚙️ the step is the same no-mic path

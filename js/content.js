@@ -282,7 +282,7 @@ window.CONTENT = (function () {
   ];
 
   // ---------- Level 7: Sounds together (sh, ch, th, wh, ng) + Book 4 heart words ----------
-  // Digraph sound clips are Kokoro for now (patterns/sh, …), easy to swap for Whitney later.
+  // Digraph sound clips (patterns/sh, …) are Whitney's recording since v27 (audio/human/patterns); only lp keeps a generated clip.
   const digraphHearts = [
     { w: 'do' }, { w: 'have' }, { w: 'what' }, { w: 'there' }, { w: 'where' }
   ];

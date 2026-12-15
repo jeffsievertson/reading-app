@@ -8,7 +8,7 @@ const SHOTS = new URL('../screenshots/', import.meta.url).pathname;
 const W = +(process.env.W || 390); const SUF = W === 390 ? '' : '-' + W;
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 let failed = 0; const results = [];
-const check = (n, c, i) => { results.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : '  ' + JSON.stringify(i).slice(0, 400))); if (!c) failed++; };
+const check = (n, c, i) => { results.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : '  ' + String(JSON.stringify(i)).slice(0, 400))); if (!c) failed++; };
 const CASES = [
   ['L2-cat', 'word'], ['L3-sw-the', 'sight'], ['L3-s3', 'sentence'],
   ['L4-sign-restroom', 'sign'], ['L4-menu-chicken', 'menu'],
@@ -55,7 +55,8 @@ for (const [id, tag] of CASES) {
   await p.waitForFunction(() => window.__rec, null, { timeout: 5000 });
   await p.waitForTimeout(300);
   await p.evaluate(() => window.__finish('zzz nope'));
-  await p.waitForTimeout(400);
+  // v28: sentences and verses keep listening for 3.5 s of quiet after the last words; the rest end at once
+  await p.waitForTimeout(tag === 'sentence' || tag === 'verse' ? 4200 : 400);
   check(`${tag}: ring gone after listening ends`, (await p.locator('.mic-ring').count()) === 0);
   check(`${tag}: still no listen note`, (await note.count()) === 0);
   check(`${tag}: no page errors`, errors.length === 0, errors);
