@@ -606,6 +606,14 @@ window.CONTENT = (function () {
     made: ['maid'], these: ['theez']
   };
 
+  // ---------- Songs (branch songs-short-a) ----------
+  // One line per song. To add a song, add one entry: id (used in the link #/song/<id>), title,
+  // video (the YouTube video id), and optionally lesson (the lesson id that gets a Song button).
+  // say is what the song is called aloud.
+  const songs = [
+    { id: 'short-a', title: 'Short A with Sam', video: 'OApT4xklkzE', lesson: 'L1-a', say: 'Short A song with Sam.' }
+  ];
+
   return {
     letters, words, missing, everydayWords, everydaySentences,
     spellHearts, spellPatterns, spellWords, spellSentences,
@@ -614,6 +622,6 @@ window.CONTENT = (function () {
     startHearts, startPatterns, startBlendWords, suffixWords, startSentences,
     silentHearts, silentPatterns, silentWords, silentSentences,
     REAL_LIFE, BIBLE, sight, sentences, signs, menu, forms, verses,
-    items, levels, cats, soundOf, homophones, segments, GRAPHMES
+    items, levels, cats, soundOf, homophones, segments, GRAPHMES, songs
   };
 })();

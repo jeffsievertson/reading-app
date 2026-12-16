@@ -596,7 +596,7 @@
         el('div', { class: 'keyword' },
           it.img ? photo(it.img, 'kw-photo') : el('span', { class: 'emoji', 'aria-hidden': 'true' }, it.emoji),
           el('span', null, kw))),
-      footer: [btn('🔊', 'Hear the sound', () => playLetter(it), 'icon-btn'), nextBtn()]
+      footer: [btn('🔊', 'Hear the sound', () => playLetter(it), 'icon-btn'), songBtnFor(it), nextBtn()]
     });
     // Name first, then the sound (the real letter-sound clip, twice), then the usual intro:
     // "This is the letter E. It makes the sound … eh … eh. This letter makes the first sound in egg …"
@@ -1284,6 +1284,9 @@
         el('h2', null, '🗣️ Voice'), voiceSel,
         el('h2', null, '🎤 Microphone'), micRow,
         el('h2', null, '📈 Progress'), el('p', { class: 'note' }, done + ' / ' + C.items.length + ' done. Saved only on this phone.'), reset,
+        el('h2', null, '🎵 Songs'),
+        el('p', { class: 'note' }, 'Phonics songs. Songs need internet.'),
+        btn('🎵', 'Songs', () => go('#/songs'), '', 'Songs'),
         el('h2', null, '📷 Photo credits'),
         el('p', { class: 'note' }, 'Who took the photos in this app, and the licence for each one.'),
         btn('📷', 'Photo credits', () => go('#/credits'), '', 'Photo credits'),
@@ -1324,6 +1327,71 @@
     S.say([{ text: 'Photo credits.', pause: 250 }, { text: 'These photos are used in the app.' }]);
   }
 
+
+  // ---------------------------------------------------------------- songs (branch songs-short-a)
+  // Songs live in a simple list in content.js (C.songs). The YouTube player (privacy-enhanced
+  // youtube-nocookie, rel=0) is only put on the page when the learner taps Play, so opening the
+  // app or a lesson makes no request to YouTube. Nothing about the video is cached.
+  const SONGS = C.songs || [];
+  const songBtnFor = (it) => {
+    const sg = SONGS.find((x) => x.lesson === it.id);
+    return sg ? btn('🎵', 'Song. ' + (sg.say || sg.title), () => { songBack = '#/lesson/' + it.id; go('#/song/' + sg.id); }, 'song-btn', 'Song') : null;
+  };
+  let songBack = '#/songs';
+  let songCleanup = null;
+  function viewSongs() {
+    screen({
+      title: '🎵 Songs', back: '#/settings',
+      help: 'Songs. Tap a song to play it.',
+      body: el('div', { class: 'song-list' }, SONGS.map((sg) =>
+        el('button', { class: 'stat song-row', type: 'button', 'data-say': sg.say || sg.title, 'aria-label': sg.say || sg.title,
+          onclick: () => { songBack = '#/songs'; go('#/song/' + sg.id); } },
+          el('span', { class: 'stat-ico', 'aria-hidden': 'true' }, '🎵'),
+          el('span', { class: 'stat-txt' }, el('span', { class: 'stat-main' }, sg.title), el('span', { class: 'stat-sub' }, 'Phonics song')),
+          el('span', { class: 'stat-go', 'aria-hidden': 'true' }, '▶'))))
+    });
+    S.say('Songs. Tap a song to play it.');
+  }
+  function viewSong(id) {
+    const sg = SONGS.find((x) => x.id === id);
+    if (!sg) return go('#/home');
+    const back = songBack && songBack !== '#/song/' + sg.id ? songBack : '#/songs';
+    const stage = el('div', { class: 'song-stage' });
+    const note = el('p', { class: 'note song-note', role: 'status' });
+    const yt = el('a', { class: 'btn song-yt', href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(sg.video),
+      target: '_blank', rel: 'noopener noreferrer', 'data-say': 'Open on YouTube', 'aria-label': 'Open on YouTube' },
+      el('span', { class: 'ico', 'aria-hidden': 'true' }, '↗'), el('span', { class: 'txt' }, 'Open on YouTube'));
+    const play = btn('▶', 'Play the song', () => start(), 'primary huge song-play', 'Play');
+    stage.append(play);
+    function offline() {
+      stage.replaceChildren(btn('▶', 'Play the song', () => start(), 'primary huge song-play', 'Play'));
+      note.textContent = '📶 The song needs internet. Try again when you are online.';
+      S.say('The song needs internet. Try again when you are online.');
+    }
+    function start() {
+      if (!navigator.onLine) return offline();
+      note.textContent = '';
+      const f = el('iframe', { class: 'song-frame', title: sg.title,
+        src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(sg.video) + '?rel=0&playsinline=1&autoplay=1',
+        allow: 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+        allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
+      stage.replaceChildren(f);
+    }
+    const onOff = () => { if (stage.querySelector('iframe')) offline(); };
+    window.addEventListener('offline', onOff);
+    songCleanup = () => window.removeEventListener('offline', onOff);
+    screen({
+      title: '🎵 Song', back,
+      help: (sg.say || sg.title) + ' Tap Play to watch the song. Songs need internet.',
+      body: el('div', { class: 'song' },
+        el('h2', { class: 'song-title' }, sg.title),
+        el('p', { class: 'note song-credit' }, 'Raiment Records · (AI-assisted)'),
+        stage, note, yt)
+    });
+    if (!navigator.onLine) { note.textContent = '📶 The song needs internet. Try again when you are online.'; }
+    S.say([{ text: sg.say || sg.title, pause: 250 }, 'Tap Play to watch the song.']);
+  }
+
   // ---------------------------------------------------------------- install prompt (Android/Chrome)
   let deferredInstall = null;
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -1344,6 +1412,7 @@
     try { S.stop(); S.cancelListen(); } catch (e) {}
     if (S.setNoTts) S.setNoTts(false); // do not leak a letter/pattern silent lesson onto the next screen
     picking = false;
+    if (songCleanup) { songCleanup(); songCleanup = null; }
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     if (!state.started && parts[0] !== 'settings' && parts[0] !== 'credits') return viewWelcome();
     switch (parts[0]) {
@@ -1352,6 +1421,8 @@
       case 'settings': return viewSettings();
       case 'credits': return viewCredits();
       case 'words': return viewWords();
+      case 'songs': return viewSongs();
+      case 'song': return viewSong(decodeURIComponent(parts[1] || ''));
       default: return viewHome();
     }
   }

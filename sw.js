@@ -1,7 +1,7 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = 'c2fe3951'; // v28: verse recording no longer cut off at the first pause (speech.js, app.js), watchdog re-check, comment fix; same stamp in audio/clips.json
-const CACHE = 'read-aloud-v28-' + AUDIO_VERSION;
+const AUDIO_VERSION = 'd7874b86'; // v29 branch songs-short-a: songs (content.js, app.js); before, v28: verse recording no longer cut off at the first pause (speech.js, app.js), watchdog re-check, comment fix; same stamp in audio/clips.json
+const CACHE = 'read-aloud-v29-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './js/content.js', './js/credits.js', './js/speech.js', './js/rewards.js', './js/app.js',

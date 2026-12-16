@@ -330,3 +330,16 @@ a.btn { text-decoration: none; color: inherit; }
 .credit-title { font-weight: 700; color: var(--text); font-size: 1.15rem; margin-bottom: 2px; }
 .credit-body a { color: var(--focus); }
 .credit-mod { margin-top: 4px; }
+
+/* ---------- songs (branch songs-short-a) ---------- */
+.song-list { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 16px; }
+.song-row .stat-main { font-size: 1.4rem; }
+.song { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; padding: 8px 0 16px; }
+.song-title { font-size: 1.8rem; margin: 4px 0 0; text-align: center; }
+.song .note { color: var(--muted); font-size: 1.05rem; margin: 0; text-align: center; line-height: 1.4; }
+.song-stage { width: 100%; display: flex; justify-content: center; }
+.song-play { width: 100%; max-width: 320px; min-height: 120px; font-size: 1.8rem; }
+.song-play .ico { font-size: 3rem; }
+.song-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #000; }
+.song-yt { width: 100%; max-width: 320px; }
+.foot .song-btn { flex-direction: column; gap: 2px; font-size: 1rem; padding: 8px 12px; }

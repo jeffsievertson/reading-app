@@ -30,7 +30,7 @@ check("wh did not replace Whitney's letter w (wuh)", clips.clips.wuh && clips.cl
 const onDisk = []; (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(d + '/' + f.name) : f.name.endsWith('.mp3') && onDisk.push((d + '/' + f.name).slice((ROOT + 'audio/').length)); })(ROOT + 'audio');
 check('manifest (files) equals the mp3 files on disk', JSON.stringify(onDisk.sort()) === JSON.stringify([...clips.files].sort()), { disk: onDisk.length, files: clips.files.length });
 const sw = fs.readFileSync(ROOT + 'sw.js', 'utf8');
-check('sw.js stamp = clips.json version, cache is v28', new RegExp("AUDIO_VERSION = '" + clips.version + "'").test(sw) && /read-aloud-v28-/.test(sw), clips.version);
+check('sw.js stamp = clips.json version, cache is v29', new RegExp("AUDIO_VERSION = '" + clips.version + "'").test(sw) && /read-aloud-v29-/.test(sw), clips.version);
 // v28: the stamp covers js/speech.js too (tools/stamp.mjs); sw.js and clips.json must carry the recomputed value
 check('stamp in sw.js and clips.json = tools/stamp.mjs (app, content, credits, speech, 9 images, patterns)', clips.version === computeStamp() && sw.includes("AUDIO_VERSION = '" + computeStamp() + "'"), { clips: clips.version, now: computeStamp() });
 // v27 pictures: slip, strap, mess have no picture (P-ss shows none either); tin, pin, trip keep their emoji
