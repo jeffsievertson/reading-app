@@ -1,5 +1,5 @@
-// Songs (branch songs-short-a). Run: node tools/songs-test.mjs  (local server on 8765)
-// Checks: no YouTube request before Play; Song button only on the short-a lesson; player URL
+// Songs (v29 Short A with Sam, v30 adds Short I with Tim). Run: node tools/songs-test.mjs  (local server on 8765)
+// Checks: no YouTube request before Play; Song button only on the song lessons (short-a, short-i); player URL
 // (youtube-nocookie, rel=0); CSP allows the frame; fallback link; offline message; service
 // worker still controls the page and caches no YouTube response; 320/390 px layout.
 import { chromium } from 'playwright-core';
@@ -28,107 +28,120 @@ const overflow = (p) => p.evaluate(() => {
   return { docW: document.documentElement.scrollWidth, vw: innerWidth, bad };
 });
 
-for (const W of [390, 320]) {
-  const { ctx, p, yt, errors, csp } = await open(W);
-  // short-a lesson
-  await p.goto(BASE + '#/lesson/L1-a'); await p.waitForSelector('.big-letter'); await p.waitForTimeout(400);
-  check(W + ': Song button on the short-a lesson', (await p.locator('.foot .song-btn').count()) === 1);
+const SONGS = [
+  { id: 'short-a', lesson: 'L1-a', video: 'OApT4xklkzE', title: 'Short A with Sam', name: 'short-a', key: 'short a song with sam' },
+  { id: 'short-i', lesson: 'L1-i', video: 'g9I1gVEa0Nw', title: 'Short I with Tim', name: 'short-i', key: 'short i song with tim' }
+];
+
+for (const W of [390, 320]) for (const S of SONGS) {  const { ctx, p, yt, errors, csp } = await open(W);
+  // the song's lesson
+  await p.goto(BASE + '#/lesson/' + S.lesson); await p.waitForSelector('.big-letter'); await p.waitForTimeout(400);
+  check(W + ' ' + S.name + ': Song button on the ' + S.name + ' lesson', (await p.locator('.foot .song-btn').count()) === 1);
   let o = await overflow(p);
-  check(W + ': short-a lesson footer fits (no overflow)', o.docW <= o.vw && !o.bad.length, o);
-  await p.screenshot({ path: OUT + 'songs-01-short-a-lesson-' + W + '.png' });
+  check(W + ' ' + S.name + ': ' + S.name + ' lesson footer fits (no overflow)', o.docW <= o.vw && !o.bad.length, o);
+  await p.screenshot({ path: OUT + 'songs-01-' + S.id + '-lesson-' + W + '.png' });
   // other letters have no Song button
-  await p.goto(BASE + '#/lesson/L1-b'); await p.waitForSelector('.big-letter');
-  check(W + ': no Song button on letter B', (await p.locator('.song-btn').count()) === 0);
-  check(W + ': no YouTube request on load or lessons', yt.length === 0, yt);
+  for (const L of ['b', 'o', 'e']) {
+    await p.goto(BASE + '#/lesson/L1-' + L); await p.waitForSelector('.big-letter');
+    check(W + ' ' + S.name + ': no Song button on letter ' + L.toUpperCase(), (await p.locator('.song-btn').count()) === 0);
+  }
+  check(W + ' ' + S.name + ': no YouTube request on load or lessons', yt.length === 0, yt);
 
   // open the song from the lesson
-  await p.goto(BASE + '#/lesson/L1-a'); await p.waitForSelector('.foot .song-btn');
+  await p.goto(BASE + '#/lesson/' + S.lesson); await p.waitForSelector('.foot .song-btn');
   await p.locator('.foot .song-btn').click(); await p.waitForSelector('.song');
-  check(W + ': Song button opens #/song/short-a', p.url().endsWith('#/song/short-a'), p.url());
-  check(W + ': no iframe before Play', (await p.locator('iframe').count()) === 0);
-  check(W + ': no YouTube request before Play', yt.length === 0, yt);
-  check(W + ': Play button shown', (await p.locator('.song-play').count()) === 1);
+  check(W + ' ' + S.name + ': Song button opens #/song/' + S.id, p.url().endsWith('#/song/' + S.id), p.url());
+  check(W + ' ' + S.name + ': no iframe before Play', (await p.locator('iframe').count()) === 0);
+  check(W + ' ' + S.name + ': no YouTube request before Play', yt.length === 0, yt);
+  check(W + ' ' + S.name + ': Play button shown', (await p.locator('.song-play').count()) === 1);
   const link = await p.locator('.song-yt').getAttribute('href');
-  check(W + ': fallback link to the video on YouTube', link === 'https://www.youtube.com/watch?v=OApT4xklkzE', link);
+  check(W + ' ' + S.name + ': fallback link to the video on YouTube', link === 'https://www.youtube.com/watch?v=' + S.video, link);
   const credit = (await p.locator('.song-credit').textContent()).trim();
-  check(W + ': credit label is exactly "Raiment Records · AI-generated music; lyrics by Jeffrey with AI help"', credit === 'Raiment Records · AI-generated music; lyrics by Jeffrey with AI help', credit);
+  check(W + ' ' + S.name + ': credit label is exactly "Raiment Records · AI-generated music; lyrics by Jeffrey with AI help"', credit === 'Raiment Records · AI-generated music; lyrics by Jeffrey with AI help', credit);
   await p.waitForTimeout(1500);
   const songLog = await p.evaluate(() => window.Speech.debugLog().map((e) => e.how + ':' + e.key + (e.reason ? '(' + e.reason + ')' : '')));
   const ttsUsed = songLog.filter((e) => e.startsWith('tts:'));
-  check(W + ': song screen speech uses Kokoro clips, no built-in voice', songLog.some((e) => e.startsWith('clip:short a song with sam')) && ttsUsed.length === 0, songLog);
+  check(W + ' ' + S.name + ': song screen speech uses Kokoro clips, no built-in voice', songLog.some((e) => e.startsWith('clip:' + S.key)) && ttsUsed.length === 0, songLog);
   o = await overflow(p);
-  check(W + ': song screen fits', o.docW <= o.vw && !o.bad.length, o);
-  await p.screenshot({ path: OUT + 'songs-02-song-before-play-' + W + '.png' });
+  check(W + ' ' + S.name + ': song screen fits', o.docW <= o.vw && !o.bad.length, o);
+  await p.screenshot({ path: OUT + 'songs-02-' + S.id + '-song-before-play-' + W + '.png' });
 
   // back goes to the lesson
   await p.locator('.top .icon-btn').first().click(); await p.waitForTimeout(300);
-  check(W + ': back from the song returns to the short-a lesson', p.url().endsWith('#/lesson/L1-a'), p.url());
+  check(W + ' ' + S.name + ': back from the song returns to the ' + S.name + ' lesson', p.url().endsWith('#/lesson/' + S.lesson), p.url());
   // L2: reload on the song screen keeps the back target
   await p.locator('.foot .song-btn').click(); await p.waitForSelector('.song');
   await p.reload(); await p.waitForSelector('.song');
   await p.locator('.top .icon-btn').first().click(); await p.waitForTimeout(300);
-  check(W + ': after a reload, back from the song still returns to the short-a lesson', p.url().endsWith('#/lesson/L1-a'), p.url());
+  check(W + ' ' + S.name + ': after a reload, back from the song still returns to the ' + S.name + ' lesson', p.url().endsWith('#/lesson/' + S.lesson), p.url());
 
   // Play loads the nocookie embed
   await p.locator('.foot .song-btn').click(); await p.waitForSelector('.song-play');
   await p.locator('.song-play').focus();
   await p.keyboard.press('Enter'); await p.waitForSelector('iframe.song-frame'); await p.waitForTimeout(4000);
   const foc = await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + '.' + a.className : null; });
-  check(W + ': M4 keyboard Play moves focus to the player (not BODY)', /^IFRAME\.song-frame/.test(foc || ''), foc);
+  check(W + ' ' + S.name + ': M4 keyboard Play moves focus to the player (not BODY)', /^IFRAME\.song-frame/.test(foc || ''), foc);
   const ft = await p.locator('iframe.song-frame').getAttribute('title');
-  check(W + ': L5 iframe title is "<song> video player"', ft === 'Short A with Sam video player', ft);
+  check(W + ' ' + S.name + ': L5 iframe title is "<song> video player"', ft === S.title + ' video player', ft);
   const src = await p.locator('iframe.song-frame').getAttribute('src');
-  check(W + ': Play loads youtube-nocookie embed with rel=0', /^https:\/\/www\.youtube-nocookie\.com\/embed\/OApT4xklkzE\?rel=0/.test(src), src);
-  check(W + ': a YouTube request happens only after Play', yt.length > 0, yt.length);
-  check(W + ': CSP does not block the frame', csp.length === 0, csp);
+  check(W + ' ' + S.name + ': Play loads youtube-nocookie embed with rel=0', src.startsWith('https://www.youtube-nocookie.com/embed/' + S.video + '?rel=0'), src);
+  check(W + ' ' + S.name + ': a YouTube request happens only after Play', yt.length > 0, yt.length);
+  check(W + ' ' + S.name + ': CSP does not block the frame', csp.length === 0, csp);
   const loaded = await p.evaluate(() => { const f = document.querySelector('iframe.song-frame'); return f ? { w: f.clientWidth, h: f.clientHeight } : null; });
-  check(W + ': player frame is sized (16:9)', loaded && loaded.w > 250 && Math.abs(loaded.w / loaded.h - 16 / 9) < 0.1, loaded);
+  check(W + ' ' + S.name + ': player frame is sized (16:9)', loaded && loaded.w > 250 && Math.abs(loaded.w / loaded.h - 16 / 9) < 0.1, loaded);
   o = await overflow(p);
-  check(W + ': open player fits', o.docW <= o.vw && !o.bad.length, o);
-  await p.screenshot({ path: OUT + 'songs-03-song-player-' + W + '.png' });
+  check(W + ' ' + S.name + ': open player fits', o.docW <= o.vw && !o.bad.length, o);
+  await p.screenshot({ path: OUT + 'songs-03-' + S.id + '-song-player-' + W + '.png' });
 
   // going offline while the player is open
   await p.evaluate(() => window.Speech.debugLog().length);
   const logBefore = await p.evaluate(() => window.Speech.debugLog().length);
   await ctx.setOffline(true); await p.waitForTimeout(600);
-  check(W + ': offline while playing removes the player and shows the note', (await p.locator('iframe').count()) === 0 && /needs internet/.test(await p.locator('.song-note').textContent()));
+  check(W + ' ' + S.name + ': offline while playing removes the player and shows the note', (await p.locator('iframe').count()) === 0 && /needs internet/.test(await p.locator('.song-note').textContent()));
   const foc2 = await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + '.' + a.className : null; });
-  check(W + ': M4 going offline moves focus to the new Play button', /song-play/.test(foc2 || ''), foc2);
+  check(W + ' ' + S.name + ': M4 going offline moves focus to the new Play button', /song-play/.test(foc2 || ''), foc2);
   await ctx.setOffline(false); await p.waitForTimeout(600);
   const noteOn = (await p.locator('.song-note').textContent()) || '';
-  check(W + ': L3 back online clears the offline note', noteOn.trim() === '' && (await p.locator('.song-play').count()) === 1, noteOn);
+  check(W + ' ' + S.name + ': L3 back online clears the offline note', noteOn.trim() === '' && (await p.locator('.song-play').count()) === 1, noteOn);
 
   // Settings -> Songs list
   await p.goto(BASE + '#/settings'); await p.waitForSelector('.settings');
   const settingsTxt = await p.locator('.settings').textContent();
-  check(W + ': M3 Settings privacy line', settingsTxt.includes('No tracking by this app. Playing a song loads YouTube, which has its own privacy rules.'), settingsTxt.slice(-200));
+  check(W + ' ' + S.name + ': M3 Settings privacy line', settingsTxt.includes('No tracking by this app. Playing a song loads YouTube, which has its own privacy rules.'), settingsTxt.slice(-200));
   await p.screenshot({ path: OUT + 'songs-06-settings-' + W + '.png', fullPage: true });
   await p.locator('.settings .btn', { hasText: 'Songs' }).first().click(); await p.waitForSelector('.song-list');
-  check(W + ': Settings > Songs opens the list', p.url().endsWith('#/songs'), p.url());
-  check(W + ': list shows Short A with Sam', /Short A with Sam/.test(await p.locator('.song-list').textContent()));
+  check(W + ' ' + S.name + ': Settings > Songs opens the list', p.url().endsWith('#/songs'), p.url());
+  const listTxt = await p.locator('.song-list').textContent();
+  check(W + ' ' + S.name + ': list shows both songs: ' + SONGS.map((x) => x.title).join(', '), SONGS.every((x) => listTxt.includes(x.title)), listTxt);
+  check(W + ' ' + S.name + ': list has exactly ' + SONGS.length + ' songs', (await p.locator('.song-row').count()) === SONGS.length);
+  await p.locator('.song-row', { hasText: S.title }).click(); await p.waitForSelector('.song');
+  check(W + ' ' + S.name + ': list row opens #/song/' + S.id, p.url().endsWith('#/song/' + S.id), p.url());
+  const credit2 = (await p.locator('.song-credit').textContent()).trim();
+  check(W + ' ' + S.name + ': song opened from the list has the AI label', credit2 === 'Raiment Records · AI-generated music; lyrics by Jeffrey with AI help', credit2);
+  await p.locator('.top .icon-btn').first().click(); await p.waitForSelector('.song-list');
   await p.screenshot({ path: OUT + 'songs-04-songs-list-' + W + '.png' });
   await p.locator('.song-row').first().click(); await p.waitForSelector('.song');
   await p.locator('.top .icon-btn').first().click(); await p.waitForTimeout(300);
-  check(W + ': back from a song opened in the list returns to the list', p.url().endsWith('#/songs'), p.url());
+  check(W + ' ' + S.name + ': back from a song opened in the list returns to the list', p.url().endsWith('#/songs'), p.url());
 
   // offline
   await ctx.setOffline(true);
-  await p.goto(BASE + '#/song/short-a'); await p.reload(); await p.waitForSelector('.song', { timeout: 8000 }).catch(() => {});
-  check(W + ': offline reload still opens the app from the service worker', (await p.locator('.song').count()) === 1);
+  await p.goto(BASE + '#/song/' + S.id); await p.reload(); await p.waitForSelector('.song', { timeout: 8000 }).catch(() => {});
+  check(W + ' ' + S.name + ': offline reload still opens the app from the service worker', (await p.locator('.song').count()) === 1);
   if (await p.locator('.song-play').count()) { await p.locator('.song-play').click(); await p.waitForTimeout(300); }
   const note = (await p.locator('.song-note').textContent().catch(() => '')) || '';
-  check(W + ': offline shows "needs internet"', /needs internet/.test(note), note);
+  check(W + ' ' + S.name + ': offline shows "needs internet"', /needs internet/.test(note), note);
   await p.waitForTimeout(1500);
   const offLog = await p.evaluate(() => window.Speech.debugLog().map((e) => e.how + ':' + e.key + (e.reason ? '(' + e.reason + ')' : '')));
-  check(W + ': L1 opening the song offline speaks the offline message with its Kokoro clip', offLog.some((e) => e === 'clip:the song needs internet try again when you are online'), offLog);
+  check(W + ' ' + S.name + ': L1 opening the song offline speaks the offline message with its Kokoro clip', offLog.some((e) => e === 'clip:the song needs internet try again when you are online'), offLog);
   await ctx.setOffline(false); await p.waitForTimeout(600);
-  check(W + ': L3 back online clears the offline note (opened offline)', ((await p.locator('.song-note').textContent()) || '').trim() === '');
+  check(W + ' ' + S.name + ': L3 back online clears the offline note (opened offline)', ((await p.locator('.song-note').textContent()) || '').trim() === '');
   await ctx.setOffline(true); await p.waitForTimeout(300);
-  check(W + ': offline: no broken iframe', (await p.locator('iframe').count()) === 0);
-  check(W + ': going offline again on the song screen shows the note again', /needs internet/.test((await p.locator('.song-note').textContent()) || ''));
-  await p.screenshot({ path: OUT + 'songs-05-song-offline-' + W + '.png' });
-  await p.goto(BASE + '#/lesson/L1-a'); await p.waitForTimeout(500);
-  check(W + ': offline: lessons still open', (await p.locator('.big-letter').count()) === 1);
+  check(W + ' ' + S.name + ': offline: no broken iframe', (await p.locator('iframe').count()) === 0);
+  check(W + ' ' + S.name + ': going offline again on the song screen shows the note again', /needs internet/.test((await p.locator('.song-note').textContent()) || ''));
+  await p.screenshot({ path: OUT + 'songs-05-' + S.id + '-song-offline-' + W + '.png' });
+  await p.goto(BASE + '#/lesson/' + S.lesson); await p.waitForTimeout(500);
+  check(W + ' ' + S.name + ': offline: lessons still open', (await p.locator('.big-letter').count()) === 1);
   const swState = await p.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     const keys = await caches.keys();
@@ -136,10 +149,10 @@ for (const W of [390, 320]) {
     for (const k of keys) for (const r of await (await caches.open(k)).keys()) if (/(^|\.)(youtube|youtube-nocookie|ytimg|googlevideo|ggpht)\.com$/.test(new URL(r.url).hostname)) ytCached++;
     return { controlled: !!navigator.serviceWorker.controller, keys, ytCached };
   });
-  check(W + ': service worker controls the page; cache is v29', swState.controlled && swState.keys.some((k) => k.startsWith('read-aloud-v29-')), swState);
-  check(W + ': no YouTube response cached', swState.ytCached === 0, swState);
+  check(W + ' ' + S.name + ': service worker controls the page; cache is v30', swState.controlled && swState.keys.some((k) => k.startsWith('read-aloud-v30-')), swState);
+  check(W + ' ' + S.name + ': no YouTube response cached', swState.ytCached === 0, swState);
   await ctx.setOffline(false);
-  check(W + ': no page errors', errors.length === 0, errors);
+  check(W + ' ' + S.name + ': no page errors', errors.length === 0, errors);
   await ctx.close();
 }
 await b.close();

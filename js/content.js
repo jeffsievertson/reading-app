@@ -606,12 +606,13 @@ window.CONTENT = (function () {
     made: ['maid'], these: ['theez']
   };
 
-  // ---------- Songs (branch songs-short-a) ----------
+  // ---------- Songs (v29 songs-short-a; v30 adds Short I) ----------
   // One line per song. To add a song, add one entry: id (used in the link #/song/<id>), title,
   // video (the YouTube video id), and optionally lesson (the lesson id that gets a Song button).
   // say is what the song is called aloud.
   const songs = [
-    { id: 'short-a', title: 'Short A with Sam', video: 'OApT4xklkzE', lesson: 'L1-a', say: 'Short A song with Sam.' }
+    { id: 'short-a', title: 'Short A with Sam', video: 'OApT4xklkzE', lesson: 'L1-a', say: 'Short A song with Sam.' },
+    { id: 'short-i', title: 'Short I with Tim', video: 'g9I1gVEa0Nw', lesson: 'L1-i', say: 'Short I song with Tim.' }
   ];
 
   return {

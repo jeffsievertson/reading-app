@@ -1,6 +1,6 @@
 {
  "generatedBy": "tools/audio/collect-texts.mjs",
- "count": 1231,
+ "count": 1234,
  "letters": [
   {
    "l": "a",
@@ -11984,6 +11984,33 @@
    "key": "short a song with sam tap play to watch the song songs need internet",
    "text": "Short A song with Sam. Tap Play to watch the song. Songs need internet.",
    "speak": "Short A song with Sam. Tap Play to watch the song. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "songs:help"
+   ]
+  },
+  {
+   "key": "short i song with tim",
+   "text": "Short I song with Tim.",
+   "speak": "Short I song with Tim.",
+   "kind": "text",
+   "sources": [
+    "songs"
+   ]
+  },
+  {
+   "key": "song short i song with tim",
+   "text": "Song: Short I song with Tim.",
+   "speak": "Song: Short I song with Tim.",
+   "kind": "text",
+   "sources": [
+    "songs"
+   ]
+  },
+  {
+   "key": "short i song with tim tap play to watch the song songs need internet",
+   "text": "Short I song with Tim. Tap Play to watch the song. Songs need internet.",
+   "speak": "Short I song with Tim. Tap Play to watch the song. Songs need internet.",
    "kind": "text",
    "sources": [
     "songs:help"
