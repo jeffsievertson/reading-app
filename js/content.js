@@ -608,11 +608,12 @@ window.CONTENT = (function () {
 
   // ---------- Songs (v29 songs-short-a; v30 adds Short I) ----------
   // One line per song. To add a song, add one entry: id (used in the link #/song/<id>), title,
-  // video (the YouTube video id), and optionally lesson (the lesson id that gets a Song button).
-  // say is what the song is called aloud.
+  // video (the YouTube video id of the Normal version), slow (the Slowed down version's video id),
+  // and optionally lesson (the lesson id that gets a Song button). say is what the song is called aloud.
+  // v31: each song has a Normal version and a Slowed down version (slow playlist PLX_BmaVgU2xs).
   const songs = [
-    { id: 'short-a', title: 'Short A with Sam', video: 'OApT4xklkzE', lesson: 'L1-a', say: 'Short A song with Sam.' },
-    { id: 'short-i', title: 'Short I with Tim', video: 'g9I1gVEa0Nw', lesson: 'L1-i', say: 'Short I song with Tim.' }
+    { id: 'short-a', title: 'Short A with Sam', video: 'OApT4xklkzE', slow: 'j8v0TR8PIkY', lesson: 'L1-a', say: 'Short A song with Sam.' },
+    { id: 'short-i', title: 'Short I with Tim', video: 'g9I1gVEa0Nw', slow: '_pUfAfse49k', lesson: 'L1-i', say: 'Short I song with Tim.' }
   ];
 
   return {

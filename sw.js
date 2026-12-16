@@ -1,7 +1,7 @@
 /* Offline support: precache the whole app (including the natural-voice audio clips),
    serve cache-first, update app files in the background. */
-const AUDIO_VERSION = 'b2f66ff0'; // v30 branch songs-short-i: adds phonics song #2, Short I with Tim (content.js); before, v29: songs, Song button on short-a lesson + Songs list in Settings; same stamp in audio/clips.json
-const CACHE = 'read-aloud-v30-' + AUDIO_VERSION;
+const AUDIO_VERSION = '6aa922be'; // v31 branch songs-slow-versions: Normal version / Slowed down version choices for each song; before, v30: Short I with Tim; v29: songs; same stamp in audio/clips.json
+const CACHE = 'read-aloud-v31-' + AUDIO_VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './js/content.js', './js/credits.js', './js/speech.js', './js/rewards.js', './js/app.js',

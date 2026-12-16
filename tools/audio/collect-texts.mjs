@@ -147,15 +147,24 @@ while ((m = lit.exec(appSrc))) {
   add(s, 'app.js');
 }
 
-// ---- songs (branch songs-short-a): each song's spoken name, its Song button label, and the
-// song screen help, which the help speaker reads as two parts.
+// ---- songs (v29 Short A; v30 Short I; v31 Normal / Slowed down versions): each song's spoken name,
+// its Song button label, and the song screen help, which the help speaker reads as two parts.
+// The v29/v30 "Tap Play..." lines are kept so their existing clips stay in the manifest.
 tpl('songs', () => {
   (C.songs || []).forEach((sg) => {
     add(sg.say || sg.title, 'songs');
     add('Song: ' + (sg.say || sg.title), 'songs');
     add((sg.say || sg.title) + ' Tap Play to watch the song. Songs need internet.', 'songs:help');
+    add((sg.say || sg.title) + ' Tap Normal version or Slowed down version. Songs need internet.', 'songs:help');
   });
   add('Tap Play to watch the song. Songs need internet.', 'songs:help');
+  add('Tap Normal version or Slowed down version.', 'songs');
+  add('Tap Normal version or Slowed down version. Songs need internet.', 'songs:help');
+  add('Songs. Tap a song to play it.', 'songs');
+  add('Songs. Tap Normal version or Slowed down version.', 'songs');
+  add('Phonics song', 'songs');
+  add('Play the song', 'songs');
+  add('Tap Play to watch the song.', 'songs');
 });
 
 // ---- report string-joining in speech calls that no template covers

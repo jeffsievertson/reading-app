@@ -1,6 +1,6 @@
 {
  "generatedBy": "tools/audio/collect-texts.mjs",
- "count": 1234,
+ "count": 1241,
  "letters": [
   {
    "l": "a",
@@ -12014,6 +12014,70 @@
    "kind": "text",
    "sources": [
     "songs:help"
+   ]
+  },
+  {
+   "key": "normal version",
+   "text": "Normal version",
+   "speak": "Normal version",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "slowed down version",
+   "text": "Slowed down version",
+   "speak": "Slowed down version",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "tap normal version or slowed down version",
+   "text": "Tap Normal version or Slowed down version.",
+   "speak": "Tap Normal version or Slowed down version.",
+   "kind": "text",
+   "sources": [
+    "app.js",
+    "songs"
+   ]
+  },
+  {
+   "key": "short a song with sam tap normal version or slowed down version songs need internet",
+   "text": "Short A song with Sam. Tap Normal version or Slowed down version. Songs need internet.",
+   "speak": "Short A song with Sam. Tap Normal version or Slowed down version. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "songs:help"
+   ]
+  },
+  {
+   "key": "short i song with tim tap normal version or slowed down version songs need internet",
+   "text": "Short I song with Tim. Tap Normal version or Slowed down version. Songs need internet.",
+   "speak": "Short I song with Tim. Tap Normal version or Slowed down version. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "songs:help"
+   ]
+  },
+  {
+   "key": "tap normal version or slowed down version songs need internet",
+   "text": "Tap Normal version or Slowed down version. Songs need internet.",
+   "speak": "Tap Normal version or Slowed down version. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "songs:help"
+   ]
+  },
+  {
+   "key": "songs tap normal version or slowed down version",
+   "text": "Songs. Tap Normal version or Slowed down version.",
+   "speak": "Songs. Tap Normal version or Slowed down version.",
+   "kind": "text",
+   "sources": [
+    "songs"
    ]
   }
  ]

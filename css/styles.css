@@ -331,7 +331,7 @@ a.btn { text-decoration: none; color: inherit; }
 .credit-body a { color: var(--focus); }
 .credit-mod { margin-top: 4px; }
 
-/* ---------- songs (branch songs-short-a) ---------- */
+/* ---------- songs (v29 Short A; v30 Short I; v31 Normal / Slowed down versions) ---------- */
 .song-list { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 16px; }
 .song-row .stat-main { font-size: 1.4rem; }
 .song { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; padding: 8px 0 16px; }
@@ -343,3 +343,13 @@ a.btn { text-decoration: none; color: inherit; }
 .song-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #000; }
 .song-yt { width: 100%; max-width: 320px; }
 .foot .song-btn { flex-direction: column; gap: 2px; font-size: 1rem; padding: 8px 12px; }
+/* v31: Normal version / Slowed down version choices (song screen and Settings > Songs cards) */
+.song-versions { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.song-choices { max-width: 360px; }
+.song-ver { width: 100%; min-height: 72px; font-size: 1.4rem; border: 3px solid transparent; }
+.song-ver .ico { font-size: 1.8rem; }
+.song-ver.on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.song-stage:empty { display: none; }
+.song-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; border-radius: 22px; background: var(--surface); border: 2px solid #3a404c; }
+.song-card-head { display: flex; align-items: center; gap: 12px; }
+.song-card-title { font-size: 1.4rem; font-weight: 800; }
