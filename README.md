@@ -3,7 +3,7 @@
 A free, private, phone-friendly web app (PWA) that teaches an adult to read from
 scratch. Everything on screen can be heard aloud, so it works for someone who cannot
 read the instructions yet. Plain HTML/CSS/vanilla JS – no build step, no frameworks,
-no CDNs, no accounts, no server, no analytics or trackers.
+no CDNs, no accounts, no server, no analytics. No tracking by this app. Playing a song loads YouTube, which has its own privacy rules.
 
 ## Run it
 

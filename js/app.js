@@ -1292,7 +1292,7 @@
         btn('📷', 'Photo credits', () => go('#/credits'), '', 'Photo credits'),
         el('h2', null, '📲 Install'),
         el('p', { class: 'note' }, 'iPhone: Safari → Share → Add to Home Screen. Android: Chrome menu ⋮ → Install app / Add to Home screen.'),
-        el('p', { class: 'note small' }, 'Bible verses: King James Version (public domain). No accounts, no tracking. Works offline after first visit.'))
+        el('p', { class: 'note small' }, 'Bible verses: King James Version (public domain). No accounts. No tracking by this app. Playing a song loads YouTube, which has its own privacy rules. Works offline after first visit.'))
     });
   }
 
@@ -1335,9 +1335,12 @@
   const SONGS = C.songs || [];
   const songBtnFor = (it) => {
     const sg = SONGS.find((x) => x.lesson === it.id);
-    return sg ? btn('🎵', 'Song. ' + (sg.say || sg.title), () => { songBack = '#/lesson/' + it.id; go('#/song/' + sg.id); }, 'song-btn', 'Song') : null;
+    return sg ? btn('🎵', 'Song: ' + (sg.say || sg.title), () => openSong(sg.id, '#/lesson/' + it.id), 'song-btn', 'Song') : null;
   };
+  // L2: the back target is kept in the history entry, so a reload on the song screen still goes back
+  // to where the song was opened from (the lesson or the Songs list).
   let songBack = '#/songs';
+  const openSong = (id, from) => { songBack = from; go('#/song/' + id); try { history.replaceState({ songBack: from }, ''); } catch (e) {} };
   let songCleanup = null;
   function viewSongs() {
     screen({
@@ -1345,7 +1348,7 @@
       help: 'Songs. Tap a song to play it.',
       body: el('div', { class: 'song-list' }, SONGS.map((sg) =>
         el('button', { class: 'stat song-row', type: 'button', 'data-say': sg.say || sg.title, 'aria-label': sg.say || sg.title,
-          onclick: () => { songBack = '#/songs'; go('#/song/' + sg.id); } },
+          onclick: () => openSong(sg.id, '#/songs') },
           el('span', { class: 'stat-ico', 'aria-hidden': 'true' }, '🎵'),
           el('span', { class: 'stat-txt' }, el('span', { class: 'stat-main' }, sg.title), el('span', { class: 'stat-sub' }, 'Phonics song')),
           el('span', { class: 'stat-go', 'aria-hidden': 'true' }, '▶'))))
@@ -1355,41 +1358,55 @@
   function viewSong(id) {
     const sg = SONGS.find((x) => x.id === id);
     if (!sg) return go('#/home');
+    const stBack = history.state && history.state.songBack;
+    if (stBack) songBack = stBack;
     const back = songBack && songBack !== '#/song/' + sg.id ? songBack : '#/songs';
+    const OFFLINE_MSG = 'The song needs internet. Try again when you are online.';
     const stage = el('div', { class: 'song-stage' });
     const note = el('p', { class: 'note song-note', role: 'status' });
     const yt = el('a', { class: 'btn song-yt', href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(sg.video),
       target: '_blank', rel: 'noopener noreferrer', 'data-say': 'Open on YouTube', 'aria-label': 'Open on YouTube' },
       el('span', { class: 'ico', 'aria-hidden': 'true' }, '↗'), el('span', { class: 'txt' }, 'Open on YouTube'));
-    const play = btn('▶', 'Play the song', () => start(), 'primary huge song-play', 'Play');
-    stage.append(play);
+    const playBtn = () => btn('▶', 'Play the song', () => start(), 'primary huge song-play', 'Play');
+    stage.append(playBtn());
     function offline() {
-      stage.replaceChildren(btn('▶', 'Play the song', () => start(), 'primary huge song-play', 'Play'));
-      note.textContent = '📶 The song needs internet. Try again when you are online.';
-      S.say('The song needs internet. Try again when you are online.');
+      const pb = playBtn();
+      stage.replaceChildren(pb);
+      note.textContent = '📶 ' + OFFLINE_MSG;
+      try { pb.focus({ preventScroll: true }); } catch (e) {}   // M4: keep keyboard focus on the new Play button
+      S.say(OFFLINE_MSG);
     }
     function start() {
       if (!navigator.onLine) return offline();
       note.textContent = '';
-      const f = el('iframe', { class: 'song-frame', title: sg.title,
+      const f = el('iframe', { class: 'song-frame', title: sg.title + ' video player', tabindex: '-1',
         src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(sg.video) + '?rel=0&playsinline=1&autoplay=1',
         allow: 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen',
         allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
       stage.replaceChildren(f);
+      try { f.focus({ preventScroll: true }); } catch (e) {}   // M4: the Play button is gone, move focus to the player
     }
-    const onOff = () => { if (stage.querySelector('iframe')) offline(); };
+    // offline while the player is open: back to Play + message. Offline while Play is showing: just show the message.
+    const onOff = () => {
+      if (stage.querySelector('iframe')) return offline();
+      note.textContent = '📶 ' + OFFLINE_MSG;
+    };
+    const onOn = () => { if (!stage.querySelector('iframe')) note.textContent = ''; };   // L3: back online, clear the note
     window.addEventListener('offline', onOff);
-    songCleanup = () => window.removeEventListener('offline', onOff);
+    window.addEventListener('online', onOn);
+    songCleanup = () => { window.removeEventListener('offline', onOff); window.removeEventListener('online', onOn); };
     screen({
       title: '🎵 Song', back,
-      help: (sg.say || sg.title) + ' Tap Play to watch the song. Songs need internet.',
+      help: [sg.say || sg.title, 'Tap Play to watch the song. Songs need internet.'],
       body: el('div', { class: 'song' },
         el('h2', { class: 'song-title' }, sg.title),
-        el('p', { class: 'note song-credit' }, 'Raiment Records · (AI-assisted)'),
+        el('p', { class: 'note song-credit' }, 'Raiment Records · AI-generated music; lyrics by Jeffrey with AI help'),
         stage, note, yt)
     });
-    if (!navigator.onLine) { note.textContent = '📶 The song needs internet. Try again when you are online.'; }
-    S.say([{ text: sg.say || sg.title, pause: 250 }, 'Tap Play to watch the song.']);
+    const off = !navigator.onLine;
+    if (off) note.textContent = '📶 ' + OFFLINE_MSG;
+    // L1: opened while offline: say the offline message too (Kokoro clip)
+    S.say([{ text: sg.say || sg.title, pause: 250 }, 'Tap Play to watch the song.'].concat(off ? [{ text: OFFLINE_MSG, pause: 250 }] : []));
   }
 
   // ---------------------------------------------------------------- install prompt (Android/Chrome)

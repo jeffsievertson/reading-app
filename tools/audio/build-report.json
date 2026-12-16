@@ -1,16 +1,16 @@
 {
- "texts": 1218,
- "text_clips": 1243,
+ "texts": 1231,
+ "text_clips": 1256,
  "slow_clips": 117,
  "letter_sounds": 26,
- "files": 1389,
- "total_bytes": 15461196,
- "made": 5,
- "reused": 1384,
- "pruned": 5,
+ "files": 1402,
+ "total_bytes": 15654344,
+ "made": 13,
+ "reused": 1389,
+ "pruned": 0,
  "uncovered_expressions": [],
- "version": "d55fce0f",
- "seconds": 210,
+ "version": "da91b131",
+ "seconds": 266,
  "letters": [
   {
    "letter": "a",
@@ -199,85 +199,85 @@
   {
    "id": "sh",
    "sound": "shh",
-   "file": "patterns/sh-51e5e254.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/sh-e8630f73.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in shop"
   },
   {
    "id": "ch",
    "sound": "chuh",
-   "file": "patterns/ch-aa752c2a.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/ch-7021e2fc.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in chip"
   },
   {
    "id": "th",
    "sound": "thh",
-   "file": "patterns/th-7abf898f.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/th-89d6dfb3.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in path"
   },
   {
    "id": "th-voiced",
    "sound": "dhh",
-   "file": "patterns/th-voiced-79946a99.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/th-voiced-a33f14ed.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in that"
   },
   {
    "id": "wh",
    "sound": "wuh",
-   "file": "patterns/wh-8151aaef.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/wh-e39e3ffe.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in when; US /w/"
   },
   {
    "id": "ng",
    "sound": "nng",
-   "file": "patterns/ng-67ad3d49.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/ng-1429321f.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in ring"
   },
   {
    "id": "st",
    "sound": "st",
-   "file": "patterns/st-0f355799.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/st-8566683c.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in last, stop"
   },
   {
    "id": "nt",
    "sound": "nt",
-   "file": "patterns/nt-1461ee8a.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/nt-b52834c0.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in went"
   },
   {
    "id": "nd",
    "sound": "nd",
-   "file": "patterns/nd-373fb9f2.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/nd-a8dd3fd6.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in hand"
   },
   {
    "id": "mp",
    "sound": "mp",
-   "file": "patterns/mp-a3680cd8.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/mp-47cc05b5.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in jump"
   },
   {
    "id": "nk",
    "sound": "nk",
-   "file": "patterns/nk-c200f9d7.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/nk-5a767786.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in bank, think"
   },
   {
    "id": "lk",
    "sound": "lk",
-   "file": "patterns/lk-35355b86.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/lk-41895e48.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in milk"
   },
   {
@@ -290,106 +290,106 @@
   {
    "id": "pl",
    "sound": "pl",
-   "file": "patterns/pl-a861e92c.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/pl-6a6f723e.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in plan"
   },
   {
    "id": "tr",
    "sound": "tr",
-   "file": "patterns/tr-01215654.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/tr-5341f0db.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in truck"
   },
   {
    "id": "dr",
    "sound": "dr",
-   "file": "patterns/dr-23a99e2d.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/dr-efce238b.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in drop"
   },
   {
    "id": "fl",
    "sound": "fl",
-   "file": "patterns/fl-68bc1d84.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/fl-533954dc.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in flag"
   },
   {
    "id": "sl",
    "sound": "sl",
-   "file": "patterns/sl-5ad7b2dc.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/sl-a28873f8.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in slip"
   },
   {
    "id": "gr",
    "sound": "gr",
-   "file": "patterns/gr-064d54cb.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/gr-7d8857cb.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in grab"
   },
   {
    "id": "str",
    "sound": "str",
-   "file": "patterns/str-7758008c.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/str-d2fff424.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "as in strap"
   },
   {
    "id": "es",
    "sound": "iz",
-   "file": "patterns/es-8ae397fb.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/es-81ed598e.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "suffix -es as in boxes"
   },
   {
    "id": "ed-id",
    "sound": "id",
-   "file": "patterns/ed-id-76c38fe4.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/ed-id-02aa5334.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "suffix -ed /ɪd/ as in handed"
   },
   {
    "id": "ing",
    "sound": "ing",
-   "file": "patterns/ing-4d77050c.mp3",
-   "recipe": "reused (kept existing pattern file)",
+   "file": "human/patterns/ing-87c10510.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "suffix -ing as in fixing"
   },
   {
    "id": "a-e",
    "sound": "long a",
-   "file": "patterns/a-e-60312f11.mp3",
-   "recipe": "long a as in cape",
+   "file": "human/patterns/a-e-85a0bf08.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "long a as in cape"
   },
   {
    "id": "i-e",
    "sound": "long i",
-   "file": "patterns/i-e-617b7879.mp3",
-   "recipe": "long i as in pine",
+   "file": "human/patterns/i-e-ce49278e.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "long i as in pine"
   },
   {
    "id": "o-e",
    "sound": "long o",
-   "file": "patterns/o-e-63d8c41e.mp3",
-   "recipe": "long o as in hope",
+   "file": "human/patterns/o-e-680fa3b8.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "long o as in hope"
   },
   {
    "id": "u-e",
    "sound": "long u",
-   "file": "patterns/u-e-2acdeab6.mp3",
-   "recipe": "long u /uː/ from the steady low-F2 body of a Kokoro /uː/, trimmed before the fronted tail, lengthened (as in tube / rule)",
+   "file": "human/patterns/u-e-67da477f.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "long u as in tube / rule"
   },
   {
    "id": "e-e",
    "sound": "long e",
-   "file": "patterns/e-e-2d8cd669.mp3",
-   "recipe": "long e as in these",
+   "file": "human/patterns/e-e-008711a1.mp3",
+   "recipe": "reused (Whitney's recording, tools/audio/whitney_patterns.py)",
    "note": "long e as in these"
   }
  ],

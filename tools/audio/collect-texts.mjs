@@ -131,7 +131,7 @@ tpl('Rewards.describe (milestone messages)', () => {
 });
 
 // ---- (2) literals in app.js
-const SINGLE_WORD_LABELS = ['Home', 'Next', 'Start', 'Settings', 'Stop', 'Got it.'];
+const SINGLE_WORD_LABELS = ['Home', 'Next', 'Start', 'Settings', 'Stop', 'Got it.', 'Song', 'Songs'];
 const DISPLAY_ONLY = [/^Word bank\. You know $/, /^You know $/, /^Step $/, /^Bible verses: King James/, /^iPhone: Safari/, /^Speech recognition is not available/, /^Tap again to erase$/, /^Missing letter$/, /^Automatic$/, /^Read Aloud$/];
 const lit = /'((?:[^'\\\n]|\\.)*)'/g;
 let m;
@@ -146,6 +146,17 @@ while ((m = lit.exec(appSrc))) {
   if (/^(Arial|Georgia|Helvetica)/.test(s)) continue;
   add(s, 'app.js');
 }
+
+// ---- songs (branch songs-short-a): each song's spoken name, its Song button label, and the
+// song screen help, which the help speaker reads as two parts.
+tpl('songs', () => {
+  (C.songs || []).forEach((sg) => {
+    add(sg.say || sg.title, 'songs');
+    add('Song: ' + (sg.say || sg.title), 'songs');
+    add((sg.say || sg.title) + ' Tap Play to watch the song. Songs need internet.', 'songs:help');
+  });
+  add('Tap Play to watch the song. Songs need internet.', 'songs:help');
+});
 
 // ---- report string-joining in speech calls that no template covers
 const uncovered = [];

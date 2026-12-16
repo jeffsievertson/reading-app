@@ -1,6 +1,6 @@
 {
  "generatedBy": "tools/audio/collect-texts.mjs",
- "count": 1218,
+ "count": 1231,
  "letters": [
   {
    "l": "a",
@@ -485,7 +485,8 @@
   "name + ' speech'",
   "Rewards.streakText (all states, 1-100 days, 0-2 skips)",
   "'You know ' + n + ' words.' (0-218)",
-  "Rewards.describe (milestone messages)"
+  "Rewards.describe (milestone messages)",
+  "songs"
  ],
  "uncovered": [],
  "entries": [
@@ -11808,6 +11809,24 @@
    ]
   },
   {
+   "key": "phonics songs songs need internet",
+   "text": "Phonics songs. Songs need internet.",
+   "speak": "Phonics songs. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "songs",
+   "text": "Songs",
+   "speak": "Songs",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
    "key": "who took the photos in this app and the licence for each one",
    "text": "Who took the photos in this app, and the licence for each one.",
    "speak": "Who took the photos in this app, and the licence for each one.",
@@ -11868,6 +11887,106 @@
    "kind": "text",
    "sources": [
     "app.js"
+   ]
+  },
+  {
+   "key": "song",
+   "text": "Song: ",
+   "speak": "Song: ",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "songs tap a song to play it",
+   "text": "Songs. Tap a song to play it.",
+   "speak": "Songs. Tap a song to play it.",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "phonics song",
+   "text": "Phonics song",
+   "speak": "Phonics song",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "the song needs internet try again when you are online",
+   "text": "The song needs internet. Try again when you are online.",
+   "speak": "The song needs internet. Try again when you are online.",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "open on youtube",
+   "text": "Open on YouTube",
+   "speak": "Open on YouTube",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "play the song",
+   "text": "Play the song",
+   "speak": "Play the song",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "tap play to watch the song songs need internet",
+   "text": "Tap Play to watch the song. Songs need internet.",
+   "speak": "Tap Play to watch the song. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "app.js",
+    "songs:help"
+   ]
+  },
+  {
+   "key": "tap play to watch the song",
+   "text": "Tap Play to watch the song.",
+   "speak": "Tap Play to watch the song.",
+   "kind": "text",
+   "sources": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "short a song with sam",
+   "text": "Short A song with Sam.",
+   "speak": "Short A song with Sam.",
+   "kind": "text",
+   "sources": [
+    "songs"
+   ]
+  },
+  {
+   "key": "song short a song with sam",
+   "text": "Song: Short A song with Sam.",
+   "speak": "Song: Short A song with Sam.",
+   "kind": "text",
+   "sources": [
+    "songs"
+   ]
+  },
+  {
+   "key": "short a song with sam tap play to watch the song songs need internet",
+   "text": "Short A song with Sam. Tap Play to watch the song. Songs need internet.",
+   "speak": "Short A song with Sam. Tap Play to watch the song. Songs need internet.",
+   "kind": "text",
+   "sources": [
+    "songs:help"
    ]
   }
  ]
